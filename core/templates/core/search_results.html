@@ -1,0 +1,66 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<section class="search-results-page">
+
+    <div class="search-heading">
+        <span class="search-label">EDUVERSE SEARCH</span>
+
+        <h1>Search <span>Results</span></h1>
+
+        <p>نتائج البحث عن: <strong>{{ query }}</strong></p>
+    </div>
+
+    {% if results %}
+
+        <div class="results-grid">
+
+            {% for item in results %}
+
+                <a href="{{ item.url }}" class="result-card">
+
+                    <div class="result-icon">
+                        <svg viewBox="0 0 24 24"
+                             width="25"
+                             height="25"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7">
+                            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/>
+                            <path d="M4 5.5V21"/>
+                            <path d="M8 7h8M8 11h8"/>
+                        </svg>
+                    </div>
+
+                    <div class="result-info">
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.description }}</p>
+                        <span>Explore section ←</span>
+                    </div>
+
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+    {% elif query %}
+
+        <div class="no-results">
+            <h2>No Results Found</h2>
+            <p>لم نجد نتائج مطابقة لبحثك، جربي كلمة أخرى.</p>
+        </div>
+
+    {% else %}
+
+        <div class="no-results">
+            <h2>Start Searching</h2>
+            <p>اكتبي كلمة للبحث داخل EDUVERSE.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

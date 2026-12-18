@@ -1,0 +1,171 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="dynamic-page">
+
+    <div class="about-heading">
+        <span class="section-label">INTERACTIVE QUIZ</span>
+        <h1>{{ quiz_heading }}</h1>
+        <div class="about-line"></div>
+        <p>{{ quiz_subtitle }}</p>
+    </div>
+
+    <div style="max-width: 850px; margin: 0 auto;">
+
+        {% if questions %}
+        <div id="quiz-container">
+            {% for q in questions %}
+            <div class="dynamic-card quiz-question-card"
+                 data-qtype="{{ q.question_type }}"
+                 data-correct="{{ q.correct_answer|escapejs }}"
+                 style="margin-bottom: 20px;">
+
+                <span class="section-label">{{ q.get_question_type_display }}</span>
+                <h3 style="margin-top: 8px;">{{ forloop.counter }}. {{ q.question_text }}</h3>
+
+                {% if q.question_type == 'mcq' %}
+                <div class="quiz-options" style="display: flex; flex-direction: column; gap: 8px; margin: 14px 0;">
+                    {% if q.option_a %}
+                    <label style="cursor: pointer; padding: 8px 12px; border: 1px solid #ddd; border-radius: 8px;">
+                        <input type="radio" name="q_{{ q.id }}" value="{{ q.option_a }}">
+                        <strong>A:</strong> {{ q.option_a }}
+                    </label>
+                    {% endif %}
+                    {% if q.option_b %}
+                    <label style="cursor: pointer; padding: 8px 12px; border: 1px solid #ddd; border-radius: 8px;">
+                        <input type="radio" name="q_{{ q.id }}" value="{{ q.option_b }}">
+                        <strong>B:</strong> {{ q.option_b }}
+                    </label>
+                    {% endif %}
+                    {% if q.option_c %}
+                    <label style="cursor: pointer; padding: 8px 12px; border: 1px solid #ddd; border-radius: 8px;">
+                        <input type="radio" name="q_{{ q.id }}" value="{{ q.option_c }}">
+                        <strong>C:</strong> {{ q.option_c }}
+                    </label>
+                    {% endif %}
+                    {% if q.option_d %}
+                    <label style="cursor: pointer; padding: 8px 12px; border: 1px solid #ddd; border-radius: 8px;">
+                        <input type="radio" name="q_{{ q.id }}" value="{{ q.option_d }}">
+                        <strong>D:</strong> {{ q.option_d }}
+                    </label>
+                    {% endif %}
+                </div>
+
+                {% elif q.question_type == 'true_false' %}
+                <div class="quiz-options" style="display: flex; gap: 14px; flex-wrap: wrap; margin: 14px 0;">
+                    <label style="cursor: pointer; padding: 8px 14px; border: 1px solid #ddd; border-radius: 8px;">
+                        <input type="radio" name="q_{{ q.id }}" value="True">
+                        True / صح
+                    </label>
+                    <label style="cursor: pointer; padding: 8px 14px; border: 1px solid #ddd; border-radius: 8px;">
+                        <input type="radio" name="q_{{ q.id }}" value="False">
+                        False / خطأ
+                    </label>
+                </div>
+
+                {% else %}
+                <div style="margin: 14px 0;">
+                    <textarea class="essay-input" rows="3" placeholder="اكتبي إجابتك هنا..." style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc;"></textarea>
+                </div>
+                {% endif %}
+
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                    <button type="button" class="dynamic-button check-answer-btn">Check Answer</button>
+                </div>
+
+                <div class="quiz-feedback" style="display: none; margin-top: 12px; padding: 12px; border-radius: 8px; background: #f7f9fc;">
+                    <p class="feedback-status" style="font-weight: bold; margin: 0 0 6px 0;"></p>
+                    {% if q.correct_answer %}
+                    <p style="margin: 0 0 6px 0;"><strong>Correct Answer:</strong> {{ q.correct_answer }}</p>
+                    {% endif %}
+                    {% if q.explanation %}
+                    <p style="margin: 0;"><strong>Explanation:</strong> {{ q.explanation }}</p>
+                    {% endif %}
+                </div>
+
+            </div>
+            {% endfor %}
+
+            <div class="dynamic-card" style="text-align: center; margin-top: 24px;">
+                <button type="button" id="finish-quiz-btn" class="dynamic-button">Show Final Score</button>
+                <p id="final-score-text" style="font-size: 18px; font-weight: bold; margin-top: 14px;"></p>
+            </div>
+        </div>
+        {% else %}
+        <div class="dynamic-card" style="text-align: center;">
+            <p>No questions added for this section yet.</p>
+        </div>
+        {% endif %}
+
+        <div style="margin-top: 24px; text-align: center;">
+            <a href="{% url 'quizzes' %}" class="dynamic-button">← Back to Strategy Quizzes</a>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+(function () {
+    function normalize(str) {
+        return (str || '').trim().toLowerCase();
+    }
+
+    const cards = document.querySelectorAll('.quiz-question-card');
+    let checkedCorrect = new Set();
+
+    cards.forEach((card, index) => {
+        const btn = card.querySelector('.check-answer-btn');
+        const feedback = card.querySelector('.quiz-feedback');
+        const statusEl = card.querySelector('.feedback-status');
+        const qType = card.dataset.qtype;
+        const correct = normalize(card.dataset.correct);
+
+        btn.addEventListener('click', function () {
+            feedback.style.display = 'block';
+
+            if (qType === 'mcq' || qType === 'true_false') {
+                const selected = card.querySelector('input[type="radio"]:checked');
+                if (!selected) {
+                    statusEl.textContent = 'من فضلك اختاري إجابة أولًا.';
+                    statusEl.style.color = '#b45309';
+                    return;
+                }
+                const userAns = normalize(selected.value);
+                const isRight = correct && (userAns === correct || correct.includes(userAns) || userAns.includes(correct));
+                if (isRight) {
+                    statusEl.textContent = 'إجابة صحيحة! أحسنتِ.';
+                    statusEl.style.color = '#15803d';
+                    checkedCorrect.add(index);
+                } else {
+                    statusEl.textContent = 'إجابة غير صحيحة، راجعي الإجابة النموذجية والتفسير.';
+                    statusEl.style.color = '#b91c1c';
+                    checkedCorrect.delete(index);
+                }
+            } else {
+                const textarea = card.querySelector('.essay-input');
+                if (!textarea || !textarea.value.trim()) {
+                    statusEl.textContent = 'اكتبي إجابتك أولًا ثم قارنيها بالإجابة النموذجية.';
+                    statusEl.style.color = '#b45309';
+                    return;
+                }
+                statusEl.textContent = 'تم تسجيل إجابتك — قارنيها بالإجابة النموذجية والتفسير بالأسفل.';
+                statusEl.style.color = '#1d4ed8';
+            }
+        });
+    });
+
+    const finishBtn = document.getElementById('finish-quiz-btn');
+    const scoreEl = document.getElementById('final-score-text');
+    if (finishBtn && scoreEl) {
+        finishBtn.addEventListener('click', function () {
+            const gradableCount = Array.from(cards).filter(c => c.dataset.qtype !== 'essay').length;
+            scoreEl.textContent = `النتيجة: ${checkedCorrect.size} من ${gradableCount} أسئلة صحيحة`;
+        });
+    }
+})();
+</script>
+
+{% endblock %}

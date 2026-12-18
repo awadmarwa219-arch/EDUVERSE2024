@@ -1,0 +1,140 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="dynamic-page strategy-detail-page">
+
+    <div class="about-heading strategy-header-box">
+        <h1 class="strategy-main-title">{{ strategy.title }}</h1>
+        <div class="about-line"></div>
+        {% if strategy.description %}
+        <div class="strategy-desc strategy-ar-block" id="strategyDesc">
+            {{ strategy.description }}
+        </div>
+        <button type="button" class="read-more-btn" id="toggleDescBtn" onclick="toggleReadMore('strategyDesc', this)">
+            عرض المزيد
+        </button>
+        {% endif %}
+    </div>
+
+    <div class="dynamic-card strategy-detail-card">
+
+        {% if strategy.image %}
+        <div class="strategy-banner-wrap">
+            <a href="{{ strategy.image.url }}" target="_blank" rel="noopener noreferrer" title="فتح الصورة بالحجم الكامل">
+                <img src="{{ strategy.image.url }}" alt="{{ strategy.title }}" class="strategy-banner-img">
+            </a>
+        </div>
+        {% endif %}
+
+        {% if strategy.content %}
+        <div class="strategy-section-block">
+            <h3 class="strategy-block-title">الشرح التفصيلي للاستراتيجية</h3>
+            <div class="strategy-content strategy-desc strategy-ar-block" id="strategyContent">
+                {{ strategy.content|linebreaks }}
+            </div>
+            <button type="button" class="read-more-btn" id="toggleContentBtn" onclick="toggleReadMore('strategyContent', this)">
+                عرض المزيد
+            </button>
+        </div>
+        {% endif %}
+
+        {% if strategy_materials %}
+        <div class="strategy-section-block">
+            <h3 class="strategy-block-title">مواد وعروض الاستراتيجية التعليمية</h3>
+            <div class="strategy-items-list">
+                {% for material in strategy_materials %}
+                <div class="strategy-subcard">
+                    <div class="strategy-subcard-top">
+                        <div>
+                            <span class="section-label">مادة تعليمية</span>
+                            <strong class="strategy-subcard-title">{{ material.title }}</strong>
+                        </div>
+                        {% if material.file %}
+                        <a href="{{ material.file.url }}" target="_blank" rel="noopener noreferrer" class="dynamic-button">
+                            عرض / تحميل الملف
+                        </a>
+                        {% endif %}
+                    </div>
+                    {% if material.description %}
+                    <p class="strategy-subcard-desc">{{ material.description }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if strategy.resources.all %}
+        <div class="strategy-section-block">
+            <h3 class="strategy-block-title">مواقع وملفات وقت الشرح</h3>
+            <div class="strategy-items-list">
+                {% for res in strategy.resources.all %}
+                <div class="strategy-subcard">
+                    <div class="strategy-subcard-top">
+                        <div>
+                            <span class="section-label">{{ res.get_resource_type_display }}</span>
+                            <strong class="strategy-subcard-title">{{ res.title }}</strong>
+                        </div>
+                        <div class="strategy-subcard-actions">
+                            {% if res.file %}
+                            <a href="{{ res.file.url }}" target="_blank" rel="noopener noreferrer" class="dynamic-button">
+                                فتح / تحميل الملف
+                            </a>
+                            {% endif %}
+                            {% if res.url %}
+                            <a href="{{ res.url }}" target="_blank" rel="noopener noreferrer" class="dynamic-button">
+                                فتح الموقع ↗
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% if res.description %}
+                    <p class="strategy-subcard-desc">{{ res.description }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="strategy-footer-actions">
+            {% if strategy.video_url %}
+            <a href="{{ strategy.video_url }}" target="_blank" rel="noopener noreferrer" class="dynamic-button">
+                مشاهدة فيديو الشرح
+            </a>
+            {% endif %}
+
+            <a href="{% url 'content' %}" class="dynamic-button secondary-action-btn">
+                ← العودة إلى محتوى المقرر
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+function toggleReadMore(elementId, btn) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    const isExpanded = el.classList.toggle("expanded");
+    btn.textContent = isExpanded ? "عرض أقل" : "عرض المزيد";
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    ["strategyDesc", "strategyContent"].forEach(function (id) {
+        const el = document.getElementById(id);
+        const btn = el ? el.nextElementSibling : null;
+        if (el && btn && btn.classList.contains("read-more-btn")) {
+            if (el.scrollHeight <= el.clientHeight + 2) {
+                el.classList.add("expanded");
+                btn.style.display = "none";
+            }
+        }
+    });
+});
+</script>
+
+{% endblock %}

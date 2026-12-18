@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students of Computer Department under the supervision of Dr. Najlaa Khafajy for academic year 2026-2027 Damietta University</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=20261218">
+
+    <link href="https://fonts.googleapis.com/css2?family=Allura&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a href="{% url 'home' %}" class="mini-logo">
+        E<span>DUVERSE</span>
+    </a>
+
+    <nav class="main-nav">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'content' %}">Course Content</a>
+        <a href="{% url 'teams' %}">Our Teams</a>
+        <a href="{% url 'quizzes' %}">Quizzes</a>
+        <a href="{% url 'contributions' %}">Contributions</a>
+    </nav>
+
+    <div class="header-search">
+
+        <button type="button"
+                class="search-icon-btn"
+                id="searchToggle"
+                aria-label="Open search">
+
+            <svg viewBox="0 0 24 24"
+                 width="21"
+                 height="21"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round">
+                <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                <path d="m16 16 5 5"></path>
+            </svg>
+
+        </button>
+
+        <form action="{% url 'search' %}"
+              method="GET"
+              class="search-form"
+              id="searchForm">
+
+            <input
+                type="search"
+                name="q"
+                placeholder="Search EDUVERSE..."
+                aria-label="Search the website"
+                required
+            >
+
+            <button type="submit" aria-label="Submit search">
+                <svg viewBox="0 0 24 24"
+                     width="19"
+                     height="19"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round">
+                    <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                    <path d="m16 16 5 5"></path>
+                </svg>
+            </button>
+
+        </form>
+
+    </div>
+
+</header>
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<script>
+    const searchToggle = document.getElementById('searchToggle');
+    const searchForm = document.getElementById('searchForm');
+
+    if (searchToggle && searchForm) {
+        searchToggle.addEventListener('click', function () {
+            searchForm.classList.toggle('active');
+
+            if (searchForm.classList.contains('active')) {
+                const input = searchForm.querySelector('input');
+                if (input) input.focus();
+            }
+        });
+    }
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const currentPath = (window.location.pathname || "/").replace(/\/+$/, "") || "/";
+        const navLinks = document.querySelectorAll(".main-nav a");
+
+        navLinks.forEach(function (link) {
+            link.classList.remove("active");
+            const href = link.getAttribute("href");
+            if (!href) return;
+
+            const linkPath = (new URL(href, window.location.origin).pathname || "/").replace(/\/+$/, "") || "/";
+
+            if (linkPath === currentPath) {
+                link.classList.add("active");
+            } else if (linkPath !== "/" && currentPath.startsWith(linkPath + "/")) {
+                link.classList.add("active");
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

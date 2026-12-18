@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تحدي استراتيجية الصف المقلوب</title>
+<style>
+:root{--bg:#12141f;--card:#1d2033;--tx:#f2f3fa;--mut:#9aa0bd;--p1:#3b9cff;--p2:#ff4fa0;--ok:#2ee59d;--bad:#ff5d5d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Tahoma,"Segoe UI",Arial,sans-serif;min-height:100%}
+.w{max-width:900px;margin:0 auto;padding:14px}
+h1{text-align:center;margin:10px 0}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:10px 0}
+input{width:100%;padding:10px;border-radius:10px;border:2px solid #333955;background:#12141f;color:var(--tx);font-size:16px;margin:6px 0}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:12px;color:var(--tx);font-size:16px}
+.big{background:var(--ok);color:#06241a;padding:12px 22px;font-weight:bold;margin:6px}
+.chip{background:#2a2f4a;padding:10px 18px;margin:4px}
+.chip.on{background:var(--ok);color:#06241a;font-weight:bold}
+.c{text-align:center}
+.sb{display:flex;gap:10px}
+.sc{flex:1;border-radius:14px;padding:10px;text-align:center;font-weight:bold;border:3px solid transparent}
+.sc b{font-size:28px;display:block}
+.s0{background:#173152;border-color:var(--p1)}.s1{background:#4a1a35;border-color:var(--p2)}
+.q{font-size:20px;line-height:1.7;text-align:center;min-height:90px}
+.tag{color:var(--mut);font-size:13px;text-align:center}
+.cols{display:flex;gap:10px}
+.col{flex:1;display:flex;flex-direction:column;gap:8px}
+.col h3{margin:0;text-align:center;font-size:15px}
+.o{padding:14px 8px;background:#2a2f4a;border:3px solid transparent;min-height:54px;transition:.2s}
+.col.p0 .o:not(:disabled):hover{border-color:var(--p1)}
+.col.p1 .o:not(:disabled):hover{border-color:var(--p2)}
+.o.bad{background:#4d2020;border-color:var(--bad);text-decoration:line-through}
+.o.show{background:#14573f;border-color:var(--ok)}
+.o.win{background:#1c8a63;border-color:#ffe066;animation:glow 1s infinite alternate;transform:scale(1.04)}
+.o:disabled:not(.win):not(.show):not(.bad){opacity:.4}
+@keyframes glow{from{box-shadow:0 0 8px 2px #ffe066}to{box-shadow:0 0 34px 12px #ffe066}}
+#msg{text-align:center;font-size:20px;min-height:34px;margin:10px 0;font-weight:bold}
+.bar{height:6px;background:#2a2f4a;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);transition:.3s}
+.hint{color:var(--mut);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="w" id="app"></div>
+<script>
+var Q=[
+["الصف المقلوب","من سلبيات الصف المقلوب",["توفير الوقت للأنشطة الترفيهية","تعزيز التعلم الذاتي","تعليم المهارات الحياتية","زيادة وقت الشرح"],3],
+["الصف المقلوب","من خطوات استراتيجية الصف المقلوب",["جلوس الطلاب في الترتيب","تعيين قائد للمجموعة","إعداد المعلم للأنشطة الصفية","كل ما سبق"],3],
+["الصف المقلوب","تعتبر عملية النقاش في حوض السمك",["وسيلة لتطوير مهارات النقاش","طريقة لتقييم الطلاب","جزء من التعليم الإلكتروني","أسلوب للتدريس المباشر"],0],
+["الصف المقلوب","الخطوة الأولى لتطبيق استراتيجية الصف المقلوب",["تحديد أهداف الدرس","تكليف الطلاب بمهام","عرض الفيديو","تقييم الأداء"],0],
+["الصف المقلوب","دور المتعلم في استراتيجية الصف المقلوب هو",["تسجيل الملاحظات والأسئلة","إعداد مواد تعليمية مطبوعة","إعداد الأنشطة التعليمية"],0],
+["صح أم خطأ","يمكن تطبيق استراتيجية الصف المقلوب على معظم المقررات الدراسية",["صح","خطأ"],0],
+["صح أم خطأ","تتطلب استراتيجية الصف المقلوب إعداد فيديو أو عرض تقديمي مقدم من المعلم",["صح","خطأ"],0],
+["صح أم خطأ","يتم جلوس الطلاب في استراتيجية حوض السمك على شكل دائرة في وسط الصف",["صح","خطأ"],1],
+["صح أم خطأ","يتطلب الصف المقلوب مشاهدة الفيديو من قبل الطلاب قبل الحصة الدراسية",["صح","خطأ"],0],
+["صح أم خطأ","لا تسهم استراتيجية التعليم المقلوب في تعزيز التفاعل الصفي",["صح","خطأ"],1],
+["صح أم خطأ","لا يمكن زيادة الوقت المخصص للتعلم مع الصف المقلوب",["صح","خطأ"],1],
+["صح أم خطأ","تعتمد استراتيجية الصف المقلوب على تحديد الأهداف التعليمية والمهارات",["صح","خطأ"],0],
+];
+var app=document.getElementById("app"),N=["اللاعب 1","اللاعب 2"],cnt=5,L,i,S,lock,done;
+var K=[["KeyA","KeyS","KeyD","KeyF"],["KeyJ","KeyK","KeyL","Semicolon"]];
+function shuf(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+function setup(){
+ app.innerHTML='<h1>⚔️ تحدي استراتيجية الصف المقلوب</h1><div class="card"><input id="n0" placeholder="اسم اللاعب 1" value="'+(N[0]==="اللاعب 1"?"":N[0])+'"><input id="n1" placeholder="اسم اللاعب 2" value="'+(N[1]==="اللاعب 2"?"":N[1])+'"><p class="c">عدد الأسئلة (الجولات)</p><div class="c" id="cs"></div><div class="c"><button class="big" id="go">يلا نبدأ 🚀</button></div><p class="hint">أول واحد يجاوب صح ياخد النقطة والإجابة الصح بتنوّر ✨ — اللي يغلط بيتقفل عليه السؤال<br>كيبورد: لاعب 1 = A S D F ، لاعب 2 = J K L ;</p></div>';
+ var cs=document.getElementById("cs");
+ [5,10,Q.length].filter(function(v,k,r){return r.indexOf(v)===k}).forEach(function(v){var b=document.createElement("button");b.className="chip"+(v===cnt?" on":"");b.textContent=v===Q.length?"الكل ("+v+")":v;b.onclick=function(){cnt=v;setup2()};cs.appendChild(b)});
+ function setup2(){N=[document.getElementById("n0").value||"اللاعب 1",document.getElementById("n1").value||"اللاعب 2"];setup()}
+ document.getElementById("go").onclick=function(){N=[document.getElementById("n0").value||"اللاعب 1",document.getElementById("n1").value||"اللاعب 2"];L=shuf(Q).slice(0,cnt);i=0;S=[0,0];show()}
+}
+function show(){
+ var q=L[i];done=false;lock=[false,false];
+ var h='<div class="sb"><div class="sc s0">'+N[0]+'<b id="sc0">'+S[0]+'</b></div><div class="sc s1">'+N[1]+'<b id="sc1">'+S[1]+'</b></div></div>';
+ h+='<div class="bar" style="margin-top:10px"><i style="width:'+(i/L.length*100)+'%"></i></div><div class="card"><div class="tag">جولة '+(i+1)+' من '+L.length+' — '+q[0]+'</div><div class="q">'+q[1]+'</div></div><div class="cols">';
+ for(var p=0;p<2;p++){h+='<div class="col p'+p+'"><h3 style="color:var(--p'+(p+1)+')">'+N[p]+'</h3>';
+  q[2].forEach(function(o,k){h+='<button class="o" data-p="'+p+'" data-k="'+k+'">'+o+'</button>'});h+='</div>'}
+ h+='</div><div id="msg"></div><div class="c" id="nx"></div>';
+ app.innerHTML=h;
+ app.querySelectorAll(".o").forEach(function(b){b.onclick=function(){pick(+b.dataset.p,+b.dataset.k)}});
+}
+function btn(p,k){return app.querySelector('.o[data-p="'+p+'"][data-k="'+k+'"]')}
+function dis(p){app.querySelectorAll('.o[data-p="'+p+'"]').forEach(function(b){b.disabled=true})}
+function reveal(a){for(var p=0;p<2;p++){dis(p);var b=btn(p,a);if(!b.classList.contains("win"))b.classList.add("show")}}
+function nextBtn(){var last=i===L.length-1;document.getElementById("nx").innerHTML='<button class="big" id="nb">'+(last?"النتيجة النهائية 🏆":"السؤال التالي ➜")+'</button>';document.getElementById("nb").onclick=function(){if(last)end();else{i++;show()}}}
+function pick(p,k){
+ if(done||lock[p])return;var a=L[i][3],m=document.getElementById("msg");
+ if(k===a){done=true;S[p]++;reveal(a);btn(p,a).classList.remove("show");btn(p,a).classList.add("win");document.getElementById("sc"+p).textContent=S[p];m.style.color="var(--ok)";m.textContent="🎉 "+N[p]+" جاوب صح ونوّر الإجابة!";nextBtn()}
+ else{lock[p]=true;btn(p,k).classList.add("bad");dis(p);m.style.color="var(--bad)";m.textContent="❌ "+N[p]+" غلط — اتقفل عليه السؤال";
+  if(lock[0]&&lock[1]){done=true;reveal(a);m.textContent="😅 محدش جاوب صح — الإجابة الصح منوّرة";m.style.color="var(--mut)";nextBtn()}}
+}
+function end(){
+ var w=S[0]===S[1]?-1:(S[0]>S[1]?0:1);
+ app.innerHTML='<h1>🏆 النتيجة النهائية</h1><div class="card c"><div style="font-size:26px;margin:10px">'+(w<0?"تعادل! 🤝":"الفائز: "+N[w]+" 👑")+'</div><div class="sb"><div class="sc s0">'+N[0]+'<b>'+S[0]+'</b></div><div class="sc s1">'+N[1]+'<b>'+S[1]+'</b></div></div><button class="big" id="ag" style="margin-top:16px">تحدي جديد 🔁</button></div>';
+ document.getElementById("ag").onclick=setup;
+}
+document.addEventListener("keydown",function(e){
+ if(!L||!document.getElementById("msg"))return;
+ if((e.code==="Enter"||e.code==="Space")&&document.getElementById("nb")){e.preventDefault();document.getElementById("nb").click();return}
+ for(var p=0;p<2;p++){var k=K[p].indexOf(e.code);if(k>-1&&k<L[i][2].length)pick(p,k)}
+});
+setup();
+</script>
+</body>
+</html>

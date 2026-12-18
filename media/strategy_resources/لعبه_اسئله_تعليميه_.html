@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لعبة تحدي KWL</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap');
+*{box-sizing:border-box} body{margin:0;font-family:'Cairo',Tahoma,sans-serif;background:linear-gradient(135deg,#ffe1f0,#f5d9ff,#fff0f7);color:#702653;min-height:100vh;display:grid;place-items:center;padding:18px}
+.game{width:min(760px,100%);background:#fff9fd;border:4px solid #ffb8dc;border-radius:30px;box-shadow:0 18px 50px #d77eae55;padding:clamp(18px,4vw,32px);position:relative;overflow:hidden}
+.decor{position:absolute;font-size:42px;opacity:.22;pointer-events:none}.d1{top:12px;left:20px}.d2{bottom:15px;right:15px}
+header{text-align:center} h1{margin:4px 0;color:#d63384;font-size:clamp(25px,5vw,38px)} header p{margin:0;color:#9a4a7c}
+.pills{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px 0}.pill{background:#ffe2f1;border-radius:50px;padding:7px 15px;font-weight:bold}
+.progress{height:12px;background:#f9d3e8;border-radius:20px;overflow:hidden;margin:16px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#ff69b4,#c77dff);transition:.35s}
+.card{background:white;border:2px solid #ffd0e7;border-radius:22px;padding:22px;margin:14px 0;text-align:center}
+.emoji{font-size:45px}.question{font-size:clamp(18px,3vw,23px);font-weight:900;margin:8px 0 20px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{font-family:inherit;font-weight:bold;font-size:17px;padding:13px 12px;border:2px solid #f4b8d8;background:#fff2f9;color:#7c2860;border-radius:16px;cursor:pointer;transition:.15s}.answer:hover{transform:translateY(-2px);background:#ffe0f0}.answer:disabled{cursor:default}.answer.correct{background:#d9f9e5;border-color:#55c982;color:#176b3b}.answer.wrong{background:#ffe0e5;border-color:#ff708c;color:#9e2340}
+.feedback{min-height:38px;font-size:20px;font-weight:900;margin:12px}.btn{border:0;border-radius:50px;background:linear-gradient(90deg,#ec4899,#c084fc);color:white;font-family:inherit;font-size:18px;font-weight:900;padding:12px 28px;cursor:pointer;box-shadow:0 5px 14px #df8ac355}.btn:disabled{opacity:.4;cursor:default}.center{text-align:center}.hidden{display:none}.result{font-size:24px;font-weight:900}.small{font-size:14px;color:#a45b87}
+@media(max-width:520px){.answers{grid-template-columns:1fr}.card{padding:16px}}
+</style></head>
+<body>
+<main class="game">
+<div class="decor d1">🌸✨</div><div class="decor d2">🎀💗</div>
+<header><div style="font-size:40px">🎀🌷🧠🌷🎀</div><h1>تحدّي استراتيجية KWL</h1><p>اختر الإجابة الصح واجمع النجوم! ⭐</p></header>
+<div class="pills"><span class="pill">🩷 ٦ أسئلة</span><span class="pill" id="score">⭐ النقاط: ٠</span><span class="pill" id="count">السؤال ١ من ٦</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<section class="card" id="quiz"><div class="emoji" id="emoji">🌸</div><div class="question" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><button class="btn" id="next" disabled>السؤال التالي ➜</button></section>
+<section class="card center hidden" id="finish"><div class="emoji">🏆🎉👏</div><div class="result" id="result"></div><p id="endmsg"></p><button class="btn" onclick="restart()">العب من جديد 🔄</button></section>
+<div class="center small">💗 فكّر، اختر، وتألّق! 💗</div>
+</main>
+<script>
+const qs=[
+{e:"🧠",q:"ماذا يرمز الحرف K في استراتيجية KWL؟",a:["ماذا أعرف؟","ماذا أريد أن أعرف؟","ماذا تعلمت؟","كيف أذاكر؟"],c:0},
+{e:"❓",q:"ماذا يرمز الحرف W؟",a:["ماذا تعلمت؟","ماذا أريد أن أعرف؟","ماذا أعرف؟","ماذا أكتب؟"],c:1},
+{e:"📚",q:"ماذا يرمز الحرف L؟",a:["ماذا أريد؟","ماذا أقرأ؟","ماذا تعلمت؟","ماذا أعرف؟"],c:2},
+{e:"🎯",q:"متى نستخدم استراتيجية KWL غالبًا؟",a:["قبل وأثناء وبعد التعلم","وقت اللعب فقط","بعد الامتحان فقط","في بداية الحصة دون متابعة"],c:0},
+{e:"💡",q:"ما فائدة عمود W؟",a:["تسجيل الدرجات","تحديد الأسئلة والأهداف التي أريد معرفتها","كتابة الواجب","تلخيص ما تعلمته"],c:1},
+{e:"🌟",q:"ماذا نسجل في عمود L بعد التعلم؟",a:["معلوماتي السابقة فقط","أسئلة جديدة فقط","المعلومات التي تعلمتها","عنوان الدرس فقط"],c:2}
+];
+let idx=0,score=0,locked=false;
+const $=id=>document.getElementById(id);
+function speak(txt){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(txt);u.lang='ar-EG';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+function applause(){try{let C=window.AudioContext||window.webkitAudioContext;if(!C)return;let c=new C();for(let i=0;i<18;i++){let o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=500+Math.random()*1200;g.gain.setValueAtTime(.0001,c.currentTime+i*.025);g.gain.exponentialRampToValueAtTime(.06,c.currentTime+i*.025+.01);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+i*.025+.12);o.connect(g);g.connect(c.destination);o.start(c.currentTime+i*.025);o.stop(c.currentTime+i*.025+.13)}}catch(e){}}
+function render(){locked=false;$('next').disabled=true;$('feedback').textContent='';$('emoji').textContent=qs[idx].e;$('question').textContent=qs[idx].q;$('count').textContent=`السؤال ${idx+1} من ٦`;$('bar').style.width=(idx/6*100)+'%';$('answers').innerHTML='';
+qs[idx].a.forEach((x,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=['🌷 ','💖 ','✨ ','🎀 '][i]+x;b.onclick=()=>choose(i,b);$('answers').appendChild(b)});speak(qs[idx].q)}
+function choose(i,b){if(locked)return;locked=true;let all=[...document.querySelectorAll('.answer')];all.forEach(x=>x.disabled=true);
+if(i===qs[idx].c){score++;b.classList.add('correct');$('feedback').textContent='👏 أحسنت! إجابة صحيحة! 🎉';$('feedback').style.color='#209454';applause();speak('أحسنت! إجابة صحيحة!')}
+else{b.classList.add('wrong');all[qs[idx].c].classList.add('correct');$('feedback').textContent='💗 حاول تاني! الإجابة الصحيحة باللون الأخضر';$('feedback').style.color='#c13c72';speak('حاول مرة أخرى.')}
+$('score').textContent='⭐ النقاط: '+score;$('next').disabled=false;$('next').textContent=idx===5?'عرض النتيجة 🏆':'السؤال التالي ➜'}
+$('next').onclick=()=>{if(idx<5){idx++;render()}else finish()};
+function finish(){$('quiz').classList.add('hidden');$('finish').classList.remove('hidden');$('bar').style.width='100%';$('result').textContent=`نتيجتك ${score} من ٦ ⭐`;let m=score===6?'ممتاز! إنت بطل KWL 👑👏':score>=4?'أحسنت جدًا! شوية مراجعة وتبقى بطل 🌸':'برافو على المحاولة! راجع KWL والعب تاني 💕';$('endmsg').textContent=m;speak(m);if(score>=4)applause()}
+function restart(){idx=0;score=0;$('score').textContent='⭐ النقاط: ٠';$('finish').classList.add('hidden');$('quiz').classList.remove('hidden');render()}
+render();
+</script></body></html>

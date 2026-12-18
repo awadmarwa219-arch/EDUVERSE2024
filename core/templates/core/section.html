@@ -1,0 +1,317 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+
+{% if page_title == 'About Us' or page_title == 'About' or not page_title %}
+
+<section class="dynamic-page about-page">
+
+    <div class="about-heading">
+        <span class="section-label">DISCOVER EDUVERSE</span>
+        <h1>About <span>Us</span></h1>
+        <div class="about-line"></div>
+        <p>More than a class. A journey of learning, creativity and inspiration.</p>
+    </div>
+
+    <div class="about-story-card">
+        <span class="section-label">OUR STORY</span>
+        <h2>Welcome to EDUVERSE</h2>
+        <p>
+            EDUVERSE is a collaborative educational space created by students of the Computer Department at Damietta University, bringing together active learning strategies, team projects, interactive resources, and creative student work.
+        </p>
+    </div>
+
+    <!-- قسم تعريف الدكتورة وصورتها (تصميم هادئ وخفيف) -->
+    <div class="about-doctor-card about-doctor-soft">
+        <div class="about-doctor-media">
+            <img src="{% static 'core/images/د نجلاء.jpeg' %}"
+                 alt="د. نجلاء ناجح سلامة خفاجى"
+                 class="about-doctor-img"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="about-doctor-placeholder" style="display: none;">
+                <span>د. نجلاء ناجح سلامة خفاجى</span>
+                <small>مدرس • جامعة دمياط</small>
+            </div>
+        </div>
+
+        <div class="about-doctor-info">
+            <span class="section-label">ACADEMIC SUPERVISION</span>
+            <h2>د. نجلاء ناجح سلامة خفاجى</h2>
+            <p class="about-doctor-role">مدرس — جامعة دمياط</p>
+            <p class="about-doctor-bio">
+                تشرف على متابعة وتوجيه فرق طلاب قسم الحاسب في إعداد وتنفيذ مشروعات واستراتيجيات التعلم المعروضة على منصة EDUVERSE، وتدعم العمل التعاوني وتنظيم المحتوى التعليمي بوضوح.
+            </p>
+        </div>
+    </div>
+
+    <!-- فيديو مجمع لأعمال وفرق الطلاب (من Google Drive) - واجهة كبيرة -->
+    <div class="about-video-card about-video-soft about-video-wide">
+        <div class="about-video-head">
+            <span class="section-label">TEAM HIGHLIGHTS</span>
+            <h2>فيديو مجمع لأعمال وفرق الطلاب</h2>
+            <p>لقطات مختصرة من أنشطة الفرق وعروض الاستراتيجيات.</p>
+        </div>
+
+        <div class="about-video-frame about-video-frame-xl">
+            <iframe
+                src="https://drive.google.com/file/d/1fM2eQ65NJRDloaRvI8bMS0r7Cojl0Ahe/preview"
+                class="about-video-player about-video-player-xl"
+                allow="autoplay; fullscreen"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+</section>
+
+{% elif page_title == 'Course Content' %}
+
+<section class="dynamic-page">
+
+    <div class="about-heading">
+        <span class="section-label">LEARN WITH EDUVERSE</span>
+        <h1>Course <span>Content</span></h1>
+        <div class="about-line"></div>
+        <p>Explore teaching strategies, presentations and learning materials inside each strategy.</p>
+    </div>
+
+    <div class="dynamic-section">
+        <h2>Teaching Strategies</h2>
+
+        <div class="strategy-grid">
+            {% for strategy in strategies %}
+            <a href="{% url 'strategy_detail' strategy.pk %}" class="strategy-card-link">
+                <div class="dynamic-card strategy-card">
+
+                    {% if strategy.image %}
+                    <img src="{{ strategy.image.url }}" alt="{{ strategy.title }}" class="strategy-image">
+                    {% endif %}
+
+                    <span class="section-label">STRATEGY</span>
+                    <h3 class="strategy-card-title">{{ strategy.title }}</h3>
+                    <span class="dynamic-button strategy-card-btn">Open Strategy & Materials →</span>
+
+                </div>
+            </a>
+            {% empty %}
+            <p>No teaching strategies have been added yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+</section>
+
+{% elif page_title == 'Our Teams' %}
+
+<section class="dynamic-page">
+
+    <div class="about-heading">
+        <span class="section-label">TOGETHER WE CREATE</span>
+        <h1>Our <span>Teams</span></h1>
+        <div class="about-line"></div>
+        <p>Meet the creative teams behind our educational projects.</p>
+    </div>
+
+    <div class="dynamic-grid teams-grid">
+
+        {% for entry in teams_data %}
+        {% with team=entry.team %}
+        <div class="dynamic-card team-card">
+
+            {% if entry.display_image %}
+            <div class="team-cover-wrap">
+                <img src="{{ entry.display_image }}" alt="{{ team.name }}" class="team-cover-img">
+            </div>
+            {% endif %}
+
+            <div class="team-header-top">
+                <h2 class="team-title"><bdi>{{ team.name }}</bdi></h2>
+                <p class="team-supervision-note">تنفيذ كل من</p>
+            </div>
+
+            <div class="team-members team-members-top">
+                {% for member in team.members.all %}
+                <div class="member-item {% if forloop.counter > 3 %}extra-member hidden-member{% endif %}">
+                    <strong>{{ member.name }}</strong>
+                    {% if member.role %}
+                    <p>{{ member.role }}</p>
+                    {% endif %}
+                </div>
+                {% empty %}
+                <p>No members added yet.</p>
+                {% endfor %}
+
+                {% if team.members.all|length > 3 %}
+                <button type="button" class="read-more-btn team-toggle-btn" onclick="toggleTeamMembers(this)">
+                    عرض كل الأعضاء ({{ team.members.all|length }})
+                </button>
+                {% endif %}
+            </div>
+
+            {% if team.description or team.project_title %}
+            <div class="team-info-bottom">
+                {% if team.description %}
+                <p class="team-desc">{{ team.description }}</p>
+                {% endif %}
+                {% if team.project_title %}
+                <h3 class="team-project">{{ team.project_title }}</h3>
+                {% endif %}
+            </div>
+            {% endif %}
+
+        </div>
+        {% endwith %}
+        {% empty %}
+        <p>No teams have been added yet.</p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<script>
+function toggleTeamMembers(btn) {
+    const card = btn.closest(".team-card");
+    if (!card) return;
+    const extraMembers = card.querySelectorAll(".extra-member");
+    const isExpanded = btn.getAttribute("data-expanded") === "true";
+
+    extraMembers.forEach(function (item) {
+        item.classList.toggle("hidden-member", isExpanded);
+    });
+
+    btn.setAttribute("data-expanded", isExpanded ? "false" : "true");
+    btn.textContent = isExpanded
+        ? "عرض كل الأعضاء (" + (extraMembers.length + 3) + ")"
+        : "عرض أقل";
+}
+</script>
+
+{% elif page_title == 'Quizzes' %}
+
+<section class="dynamic-page">
+
+    <div class="about-heading">
+        <span class="section-label">INTERACTIVE QUESTION BANK</span>
+        <h1><span>Quizzes</span> by Strategy</h1>
+        <div class="about-line"></div>
+        <p>Choose a strategy card to start its interactive quiz.</p>
+    </div>
+
+    <div class="strategy-grid">
+        {% for item in strategy_quizzes %}
+        <a href="{% url 'strategy_quiz' item.strategy.pk %}" class="strategy-card-link">
+            <div class="dynamic-card strategy-card">
+                {% if item.strategy.image %}
+                <img src="{{ item.strategy.image.url }}" alt="{{ item.strategy.title }}" class="strategy-image">
+                {% endif %}
+                <span class="section-label">STRATEGY QUIZ</span>
+                <h3>{{ item.strategy.title }}</h3>
+                <p>Questions: <strong>{{ item.question_count }}</strong></p>
+                <span class="dynamic-button">Start Quiz →</span>
+            </div>
+        </a>
+        {% endfor %}
+
+        {% if general_questions_count > 0 %}
+        <a href="{% url 'general_quiz' %}" class="strategy-card-link">
+            <div class="dynamic-card strategy-card">
+                <span class="section-label">QUESTION BANK</span>
+                <h3>General Questions</h3>
+                <p>Questions: <strong>{{ general_questions_count }}</strong></p>
+                <span class="dynamic-button">Start Quiz →</span>
+            </div>
+        </a>
+        {% endif %}
+    </div>
+
+    {% if not strategy_quizzes and general_questions_count == 0 %}
+    <p style="text-align: center; margin-top: 20px;">No quizzes or questions available yet.</p>
+    {% endif %}
+
+</section>
+
+
+{% elif page_title == 'Contributions' %}
+
+<section class="dynamic-page contributions-page">
+
+    <div class="about-heading">
+        <span class="section-label">STUDENT WORK</span>
+        <h1>Student <span>Contributions</span></h1>
+        <div class="about-line"></div>
+        <p>Educational resources, summaries, and projects shared by students.</p>
+    </div>
+
+    <!-- رسائل النجاح أو الخطأ بعد الإرسال -->
+    {% if messages %}
+    <div class="contrib-messages">
+        {% for message in messages %}
+        <div class="contrib-alert {% if message.tags %}contrib-alert-{{ message.tags }}{% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- خانة رفع مساهمة جديدة للطالب -->
+    <div class="contrib-form-card">
+        <span class="section-label">SHARE YOUR WORK</span>
+        <h2>أضف مساهمتك التعليمية</h2>
+        <p class="contrib-form-sub">شارك ملخصًا أو عرضًا أو نشاطًا أو ملفًا مفيدًا مع زملائك.</p>
+
+        <form method="POST" enctype="multipart/form-data" class="contrib-form">
+            {% csrf_token %}
+
+            <div class="contrib-row">
+                <div class="contrib-field">
+                    <label for="id_title">عنوان المساهمة *</label>
+                    <input type="text" id="id_title" name="title" required placeholder="مثال: ملخص استراتيجية KWL">
+                </div>
+
+                <div class="contrib-field">
+                    <label for="id_student_name">اسم الطالب / الفريق</label>
+                    <input type="text" id="id_student_name" name="student_name" placeholder="مثال: مروة عوض">
+                </div>
+            </div>
+
+            <div class="contrib-field">
+                <label for="id_description">وصف مختصر *</label>
+                <textarea id="id_description" name="description" rows="3" required placeholder="اكتب نبذة مختصرة عن المساهمة ومحتواها..."></textarea>
+            </div>
+
+            <div class="contrib-field">
+                <label for="id_file">ملف مرفق (اختياري)</label>
+                <input type="file" id="id_file" name="file" class="contrib-file-input">
+            </div>
+
+            <button type="submit" class="contrib-submit-btn">إرسال المساهمة</button>
+        </form>
+    </div>
+
+    <!-- عرض المساهمات المضافة -->
+    <div class="dynamic-grid contrib-grid">
+        {% for item in contributions %}
+        <div class="dynamic-card contrib-card">
+            <span class="section-label">CONTRIBUTION</span>
+            <h3>{{ item.title }}</h3>
+            {% if item.student_name %}
+            <p class="contrib-by"><strong>بواسطة:</strong> {{ item.student_name }}</p>
+            {% endif %}
+            <p class="contrib-desc">{{ item.description }}</p>
+            {% if item.file %}
+            <a href="{{ item.file.url }}" target="_blank" class="dynamic-button contrib-file-btn">
+                عرض / تحميل الملف
+            </a>
+            {% endif %}
+        </div>
+        {% empty %}
+        <p class="contrib-empty">لا توجد مساهمات مضافة حتى الآن، كوني أول من يشارك.</p>
+        {% endfor %}
+    </div>
+
+</section>
+{% endif %}
+
+{% endblock %}

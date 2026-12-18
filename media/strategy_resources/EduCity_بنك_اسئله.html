@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#152b25"><title>EduCity | رحلة إنقاذ مدينة التعليم</title>
+<style>
+:root{--ink:#263b32;--muted:#718176;--paper:#fffaf0;--cream:#f4ecd9;--green:#547b4d;--green-dark:#31583d;--lime:#d9e7ad;--gold:#e6b95f;--coral:#d98265;--blue:#8db8bd;--line:#e5dcc8;--shadow:0 12px 30px #354d3212}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--ink);font-family:'Cairo','Segoe UI',Tahoma,'Noto Naskh Arabic',Arial,sans-serif;background-color:#f5efdf;background-image:radial-gradient(#b9ad8b26 .8px,transparent .8px);background-size:17px 17px}
+.ambient{display:none}.topbar{height:76px;padding:0 clamp(18px,6vw,90px);display:flex;align-items:center;justify-content:space-between;background:#fffaf0eF;border-bottom:2px solid #e9dfca;position:relative;z-index:5;box-shadow:0 3px 15px #5a51300a}.brand{color:var(--green-dark);text-decoration:none;font-size:25px;font-weight:900;letter-spacing:-.5px}.brand-icon{display:inline-grid;place-items:center;width:34px;height:34px;margin-left:7px;border-radius:11px;background:var(--green);color:#fff4d8;font-size:19px;transform:rotate(-7deg)}.top-stats{display:flex;gap:10px;color:var(--ink);font-size:13px}.top-stats span{padding:7px 13px;border:1px solid var(--line);border-radius:30px;background:#fffdf7}.top-stats b{color:var(--green-dark)}main{max-width:1180px;margin:auto;padding:34px 22px 70px;position:relative;z-index:1}.screen{animation:arrive .42s ease}.hidden{display:none!important}@keyframes arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-block;color:#8a7441;font-size:11px;font-weight:900;letter-spacing:1.7px}.welcome-screen{min-height:610px;display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:45px}.welcome-copy{max-width:490px;padding:22px 0}.welcome-copy h1{font-size:clamp(48px,7vw,78px);line-height:1.18;margin:13px 0 16px;color:var(--green-dark);letter-spacing:-2px}.welcome-copy h1 span{color:#c17b55;position:relative}.welcome-copy h1 span:after{content:'';position:absolute;right:0;left:0;bottom:3px;height:9px;border-radius:50%;background:#e8c47b66;z-index:-1}.welcome-copy p,.section-heading p,.building-hero p,.final-screen>p{color:var(--muted);line-height:2.05;font-size:15px}.welcome-copy label{display:block;margin:25px 0 7px;font-weight:800;font-size:14px}.welcome-copy input{width:min(100%,360px);display:block;background:#fffdf8;border:1.5px solid #ded3bb;border-radius:13px;padding:13px 16px;color:var(--ink);font:inherit;outline:none;box-shadow:inset 0 2px 4px #54452a08}.welcome-copy input:focus{border-color:var(--green);box-shadow:0 0 0 4px #547b4d17}button{font:inherit;cursor:pointer}.primary-btn{border:0;border-radius:12px;padding:12px 23px;background:var(--green);color:#fffdf2;font-weight:900;margin-top:18px;box-shadow:0 5px 0 #365b3a;transition:.18s}.primary-btn:hover{transform:translateY(-2px);background:#426b45;box-shadow:0 7px 0 #365b3a}.primary-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #365b3a}
+.welcome-art{height:440px;position:relative;overflow:hidden;border:2px solid #e2d4b7;border-radius:28px;background:linear-gradient(#cfe4df 0 54%,#e6d8ac 54% 100%);box-shadow:var(--shadow);isolation:isolate}.welcome-art:before,.welcome-art:after{content:'';position:absolute;z-index:-1;border-radius:50%}.welcome-art:before{width:340px;height:190px;bottom:70px;right:-45px;background:#9bb88b;box-shadow:-180px 28px 0 10px #b3c69a,-60px 75px 0 20px #789c76}.welcome-art:after{width:125px;height:125px;top:35px;left:65px;background:#f4cf78;box-shadow:0 0 0 13px #f4cf7833}.sun{position:absolute;top:52px;left:106px;color:#fff6ce;font-size:28px}.castle{position:absolute;z-index:2;top:95px;left:50%;transform:translateX(-50%);font-size:148px;filter:drop-shadow(0 11px 3px #415b3c33)}.city-mini{position:absolute;z-index:2;bottom:55px;right:8%;left:8%;display:flex;justify-content:space-around;align-items:end;font-size:59px;filter:drop-shadow(0 7px 2px #4d594433)}.art-caption{position:absolute;bottom:14px;right:0;left:0;text-align:center;color:#fffdf1;background:#365c43;padding:7px 12px;font-size:12px;font-weight:800;letter-spacing:.2px}
+.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.section-heading h2,.building-hero h2,.final-screen h2,.victory-screen h2{font-size:35px;margin:3px 0;color:var(--green-dark)}.progress-card{background:#fffaf0;border:1.5px solid var(--line);padding:12px 17px;border-radius:15px;width:220px;color:var(--muted);font-size:12px;box-shadow:var(--shadow)}.progress-card strong{float:left;color:var(--green);font-size:18px}.progress-track{height:9px;background:#e9e2d1;border-radius:20px;overflow:hidden;margin-top:10px}.progress-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7da46b,#d5b96e);border-radius:20px;transition:width .4s}
+.city-scene{min-height:510px;border:2px solid #d8cba9;border-radius:25px;position:relative;overflow:hidden;padding:35px 26px 70px;background:linear-gradient(#c8e0dc 0 38%,#dce5bd 38% 64%,#a8c18e 64% 100%);box-shadow:var(--shadow);isolation:isolate}.city-scene:before{content:'☁';position:absolute;top:20px;left:13%;font-size:48px;color:#fffdf0;text-shadow:80px 28px 0 #fffdf0aa,440px 10px 0 #fffdf0aa;opacity:.8}.city-scene:after{content:'✿';position:absolute;bottom:27px;left:5%;font-size:25px;color:#fff4d4;text-shadow:70px -15px 0 #fff4d4,150px 8px 0 #fff4d4,750px -12px 0 #fff4d4,850px 5px 0 #fff4d4;z-index:1}.city-sky{position:absolute;inset:0 0 40%;pointer-events:none}.star{position:absolute;color:#e4b75c}.s1{top:18%;right:15%}.s2{top:34%;left:17%;font-size:25px}.s3{top:12%;left:48%}.road{position:absolute;height:24px;background:#e9d5a5;border:2px solid #d2bc8d;border-radius:50%;transform:rotate(-13deg);width:115%;left:-7%;top:55%;z-index:0;opacity:.9}.road:after{content:'';position:absolute;top:9px;left:0;right:0;border-top:2px dashed #fff8df}.road-two{transform:rotate(13deg);top:74%}.building-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:30px 20px}.building-card{--roof:#d98265;position:relative;min-height:165px;padding:23px 10px 12px;border:1.5px solid #d8c8a7;border-radius:15px 15px 18px 18px;background:#fff9e9;color:var(--ink);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 5px 0 #c7b58f,0 9px 14px #4e61411a;transition:transform .2s,box-shadow .2s;clip-path:none}.building-card:before{content:'';position:absolute;top:-1px;left:9%;right:9%;height:12px;background:var(--roof);border-radius:0 0 7px 7px;box-shadow:0 3px 0 #0000000c}.building-card:nth-child(2){--roof:#d8b45e}.building-card:nth-child(3){--roof:#82aeb1}.building-card:nth-child(4){--roof:#9b9b76}.building-card:nth-child(5){--roof:#d28e70}.building-card:nth-child(6){--roof:#8ba879}.building-card:nth-child(7){--roof:#8ba9c2}.building-card:nth-child(8){--roof:#c5a36a}.building-card:hover:not(:disabled){transform:translateY(-5px) rotate(-1deg);box-shadow:0 9px 0 #c7b58f,0 15px 20px #4e614126;border-color:#9aab7d}.building-card:disabled{opacity:.64;filter:grayscale(.45);cursor:not-allowed;background:#eee9dc;box-shadow:0 4px 0 #c9c0ac}.building-card.completed{background:#f4f8df;border-color:#83a16b;box-shadow:0 5px 0 #89a477,0 0 0 3px #dce9c4}.building-card.completed:before{background:#79a365}.building-card.completed .building-icon{filter:drop-shadow(0 3px 2px #7a9d5a55)}.building-icon{font-size:42px;line-height:1.2}.building-card strong{font-size:13px;line-height:1.6}.building-card small{color:#778477;font-size:10px;min-height:18px}.building-status{position:absolute;top:12px;left:10px;font-size:12px}.mini-progress{width:78%;height:5px;background:#e7e1d1;border-radius:8px;overflow:hidden;margin-top:4px}.mini-progress i{display:block;height:100%;background:#89a96e;border-radius:8px}.city-ground{position:absolute;bottom:0;height:24px;left:0;right:0;background:#75966b;border-top:4px solid #a9c18a}.city-legend{display:flex;gap:22px;justify-content:center;color:#687a68;font-size:12px;margin:14px}.keys-panel{display:flex;align-items:center;justify-content:space-between;background:#fffaf0;border:1.5px solid var(--line);border-radius:17px;padding:17px 22px;margin-top:20px;box-shadow:var(--shadow)}.keys-panel h3{margin:0;color:var(--green-dark)}.keys-panel p{color:var(--muted);font-size:12px;margin:3px 0}.keys-tray{display:flex;gap:9px;flex-wrap:wrap}.key-slot{width:36px;height:36px;border-radius:11px;border:1.5px dashed #c8bea7;display:grid;place-items:center;color:#aaa18d;background:#f7f1e4}.key-slot.filled{border:1px solid #d4b35f;background:#fbf0ca;color:#a77c29;box-shadow:0 3px 0 #e5d29c}
+.back-btn{background:#fffaf0;border:1px solid var(--line);color:var(--green-dark);padding:8px 14px 8px;border-radius:10px;margin-bottom:15px;font-weight:700}.building-hero{display:flex;align-items:center;gap:20px;background:#fffaf0;border:1.5px solid var(--line);border-radius:19px;padding:22px;margin-bottom:18px;box-shadow:var(--shadow)}.building-emoji{width:85px;height:85px;flex:0 0 auto;border-radius:20px;background:#e8efdc;display:grid;place-items:center;font-size:48px;border:1px solid #d7e2c8}.building-hero h2{font-size:29px}.building-progress-wrap{width:min(100%,420px);margin-top:10px;color:var(--muted);font-size:12px}.tabs{display:flex;gap:8px;margin-bottom:12px}.tab{background:#eee8d9;border:1px solid #ded4bf;color:#69776b;border-radius:10px;padding:10px 18px;font-weight:800}.tab.active{background:var(--green);color:#fffaf0;border-color:var(--green);box-shadow:0 3px 0 #365b3a}.content-panel{background:#fffaf0;border:1.5px solid var(--line);border-radius:19px;padding:24px;min-height:220px;box-shadow:var(--shadow)}.content-panel h3{margin-top:0;color:var(--green-dark)}.summary-content{line-height:2.1;color:#45584a;white-space:pre-line}.source-note{font-size:12px;color:#778477;border-right:3px solid #d3b46d;padding-right:10px;margin-top:18px}.challenge-top,.question-progress{display:flex;justify-content:space-between;align-items:center}.hearts{font-size:22px;letter-spacing:3px}.question-progress{color:var(--muted);font-size:13px;margin:15px 0 5px}.question-text{font-size:21px;line-height:1.9;margin:22px 0;color:var(--ink)}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer-btn{padding:14px;border:1.5px solid #e0d6c3;background:#fffdf7;color:var(--ink);border-radius:12px;text-align:right;transition:.15s}.answer-btn:hover{border-color:#83a16b;background:#f6f8ed}.answer-btn:disabled{cursor:default;opacity:.9}.answer-btn.correct{border-color:#79a36c;background:#e8f1df;color:#31583d}.answer-btn.wrong{border-color:#d58c78;background:#fae9e2;color:#934c3d}.feedback{padding:12px 15px;border-radius:12px;margin-top:15px;background:#e9f1df;color:#365d3b;border:1px solid #cbdcbd}.feedback.bad{background:#f8e8e2;color:#914b3d;border-color:#eac9bc}.final-screen,.victory-screen{text-align:center;max-width:760px;margin:25px auto}.portal{width:110px;height:110px;border:4px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:15px auto;font-size:65px;color:#bd8e37;background:#fff4d4;box-shadow:0 0 0 9px #e9d8a855,inset 0 0 20px #e6b95f33}.final-screen .content-panel{text-align:right;margin-top:25px}.victory-icon{font-size:90px;filter:drop-shadow(0 5px 3px #b38d4055)}.victory-stats{display:flex;justify-content:center;gap:14px;margin:30px 0}.victory-stats div{background:#fffaf0;border:1.5px solid var(--line);border-radius:15px;padding:18px 28px;display:flex;flex-direction:column;box-shadow:var(--shadow)}.victory-stats strong{font-size:26px;color:var(--green)}.victory-stats span{font-size:12px;color:var(--muted)}footer{text-align:center;color:#849080;font-size:12px;padding:20px;border-top:1px solid #e5dcc8;background:#fffaf0}footer span{color:#b18c47;padding:0 8px}
+@media(max-width:760px){.topbar{height:66px;padding:0 15px}.brand{font-size:21px}.top-stats{gap:5px;font-size:11px}.top-stats span{padding:6px 9px}main{padding:22px 14px 45px}.welcome-screen{grid-template-columns:1fr;padding-top:10px;gap:10px}.welcome-art{height:260px;grid-row:1}.castle{font-size:100px;top:45px}.city-mini{font-size:42px;bottom:42px}.welcome-copy{padding:10px 2px}.welcome-copy h1{font-size:51px}.section-heading{align-items:stretch;gap:12px;flex-direction:column}.progress-card{width:100%}.building-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 12px}.building-card{min-height:145px;padding-top:21px}.city-scene{padding:25px 12px 50px;min-height:540px}.keys-panel{align-items:flex-start;flex-direction:column;gap:15px;padding:15px}.answers{grid-template-columns:1fr}.building-hero{padding:15px;gap:12px}.building-emoji{width:65px;height:65px;font-size:36px}.building-hero h2{font-size:22px}.content-panel{padding:17px}.question-text{font-size:18px}.victory-stats{gap:7px;flex-wrap:wrap}.victory-stats div{padding:12px 17px}.city-legend{gap:12px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ===== EduCity Adventure Upgrade ===== */
+:root{--ink:#203b32;--muted:#71877a;--paper:#fffdf5;--green:#39734e;--green-dark:#183f32;--lime:#d8edaa;--gold:#edc46c;--coral:#dc876c;--line:#dce6d4;--shadow:0 16px 38px #173d2c18}
+body{background:#f3f5e9;background-image:radial-gradient(#66866c20 1px,transparent 1px);background-size:19px 19px}
+.topbar{background:#18382feF;border:0;color:#fff;box-shadow:0 8px 25px #12382b25}.brand{color:#fff;display:flex;align-items:center;gap:8px}.brand small{font-size:10px;color:#b9d4b9;font-weight:600;letter-spacing:0;margin-right:4px}.brand-icon{background:linear-gradient(145deg,#eac76d,#b98b38);color:#18382f}.top-stats{color:#fff}.top-stats span{background:#ffffff12;border:1px solid #ffffff27;color:#f6f3dc}.top-stats b{color:#f3d47c}
+.eyebrow{color:#b1843d;letter-spacing:1.4px}.welcome-screen{gap:55px;min-height:650px}.welcome-copy h1{font-size:clamp(43px,6vw,69px);color:#173f32;line-height:1.27}.welcome-copy h1 span{color:#bc8247}.welcome-copy p{max-width:500px}.story-chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}.story-chips span{background:#e7efdf;border:1px solid #d3e2ca;color:#41664b;padding:7px 11px;border-radius:30px;font-size:11px;font-weight:800}.welcome-copy input{border:1.5px solid #cbdac7;background:#fffef8}.primary-btn{background:linear-gradient(135deg,#397a50,#235c40);box-shadow:0 5px 0 #17442f,0 10px 22px #28634425;border-radius:13px;padding:13px 23px}.primary-btn:hover{background:linear-gradient(135deg,#44885b,#2a6848);box-shadow:0 7px 0 #17442f,0 14px 25px #28634430}.save-hint{font-size:11px!important;color:#829181!important;margin-top:13px!important}
+.welcome-art{height:475px;border:5px solid #fffdf4;border-radius:32px;background:linear-gradient(180deg,#142f3a 0%,#345e65 47%,#a9bf8a 48%,#547c54 100%);box-shadow:0 24px 50px #244d3928;overflow:hidden}.welcome-art:before{width:270px;height:270px;top:30px;left:50%;bottom:auto;right:auto;transform:translateX(-50%);background:radial-gradient(circle,#f8df91 0 5%,#f4d77b55 6% 30%,transparent 68%);box-shadow:none}.welcome-art:after{width:100%;height:130px;bottom:45px;top:auto;left:0;right:0;border-radius:50% 50% 0 0;background:#365d47;box-shadow:0 -18px 0 #527d59,0 -35px 0 #78986a}.welcome-moon{position:absolute;top:42px;left:17%;font-size:53px;color:#ffe6a1;text-shadow:0 0 30px #ffdf8b}.welcome-stars{position:absolute;top:90px;right:13%;color:#fff0b9;font-size:24px;letter-spacing:8px}.castle{font-size:136px;top:95px;z-index:3;filter:drop-shadow(0 12px 5px #11291e77);animation:castleFloat 4s ease-in-out infinite}.welcome-city{position:absolute;z-index:4;bottom:58px;right:7%;left:7%;display:flex;justify-content:space-around;align-items:end;font-size:52px;filter:drop-shadow(0 7px 2px #263c2c66)}.welcome-city span:nth-child(2){font-size:68px}.light-beam{position:absolute;z-index:2;top:130px;left:50%;width:170px;height:250px;transform:translateX(-50%);background:linear-gradient(180deg,#ffeaa955,transparent);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);pointer-events:none}.art-caption{z-index:5;background:#173f32eF;bottom:0;padding:12px;font-size:13px}
+@keyframes castleFloat{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+.section-heading h2,.building-hero h2,.final-screen h2,.victory-screen h2{color:#173f32}.progress-card{border-color:#d6e3d2;background:#fffef8}.progress-card strong{color:#34764c}.progress-track{background:#e5eadc}.progress-track i{background:linear-gradient(90deg,#4b9a5d,#e6c56c)}
+.mission-strip{display:flex;align-items:center;gap:14px;background:linear-gradient(105deg,#183f32,#285d43);color:#fff;border-radius:18px;padding:13px 18px;margin-bottom:17px;box-shadow:0 10px 22px #173f3220}.mission-symbol{width:45px;height:45px;display:grid;place-items:center;background:#ffffff18;border:1px solid #ffffff2c;border-radius:14px;font-size:24px}.mission-strip b{font-size:13px;color:#f4d88f}.mission-strip p{margin:2px 0 0;color:#e2eddf;font-size:12px}.mission-count{margin-right:auto;background:#ffffff18;border:1px solid #ffffff2c;padding:7px 12px;border-radius:30px;font-weight:900;color:#f8df9e;font-size:12px;white-space:nowrap}
+.city-scene{min-height:625px;border:5px solid #fffdf5;border-radius:27px;background:linear-gradient(#213e50 0 29%,#8bb9ad 29% 48%,#c4d8a1 48% 72%,#709b68 72% 100%);box-shadow:0 18px 42px #284b3824;padding:55px 30px 100px;transition:filter .5s}.city-scene:before{content:none}.city-scene:after{content:'✿';bottom:27px;left:5%;font-size:26px;color:#fff4d4;text-shadow:70px -15px 0 #fff4d4,150px 8px 0 #fff4d4,750px -12px 0 #fff4d4,850px 5px 0 #fff4d4}.city-sky{inset:0 0 50%;background:linear-gradient(180deg,#1b3548,#547d82);overflow:hidden}.star{color:#ffe9a1;text-shadow:0 0 9px #ffe7a2}.cloud{position:absolute;color:#eff9e9;font-size:49px;opacity:.72}.cloud-a{top:28%;right:10%}.cloud-b{top:13%;left:18%;font-size:36px}.city-river{position:absolute;z-index:0;top:52%;left:-7%;width:115%;height:45px;border-radius:50%;background:#79b9b1;border:5px solid #a5d4c3;transform:rotate(-8deg);box-shadow:0 0 0 8px #ffffff20}.road{height:33px;background:#d9c89a;border:3px solid #bcae83;box-shadow:0 4px 0 #667d5a45;z-index:1}.road:after{top:13px;border-color:#fff8df;border-style:dashed}.road-one{top:54%;transform:rotate(-13deg)}.road-two{top:78%;transform:rotate(10deg)}.road-three{top:39%;left:-20%;width:65%;transform:rotate(73deg)}.city-landmark{position:absolute;z-index:2;font-size:35px;filter:drop-shadow(0 5px 2px #34543844);pointer-events:none}.landmark-one{bottom:13%;left:3%}.landmark-two{top:39%;right:2%}.landmark-three{bottom:12%;right:4%;font-size:40px}
+.building-grid{z-index:3;grid-template-columns:repeat(4,minmax(0,1fr));gap:27px 24px}.building-card{min-height:178px;padding:24px 9px 12px;background:linear-gradient(160deg,#fffef6,#f4f0dd);border:2px solid #fffdf4;border-radius:18px 18px 12px 12px;box-shadow:0 7px 0 #9eaa82,0 13px 20px #1b3b2b28;overflow:visible}.building-card:before{top:-9px;left:7%;right:7%;height:19px;border-radius:8px 8px 3px 3px;background:var(--roof);box-shadow:0 4px 0 #314b3433}.building-card:after{content:'';position:absolute;bottom:0;width:22px;height:37px;border-radius:8px 8px 0 0;background:#b9c8a4;border:2px solid #fff9e9;border-bottom:0}.building-card:nth-child(2n):after{height:29px}.building-card:nth-child(3n):after{height:45px}.building-card:hover:not(:disabled){transform:translateY(-8px) scale(1.025);box-shadow:0 10px 0 #849c6e,0 19px 25px #1b3b2b32}.building-card:disabled{opacity:.76;filter:grayscale(.7);background:#dfe3d4;box-shadow:0 5px 0 #9ca68d}.building-card.completed{background:linear-gradient(145deg,#fff9df,#eaf5d8);border-color:#f7e5a5;box-shadow:0 7px 0 #8eae6e,0 0 0 4px #f5dc8b55,0 14px 25px #315b3433;animation:litPulse 3s ease-in-out infinite}.building-card.completed:before{background:linear-gradient(90deg,#e3b64f,#f6df8d)}.building-card.available{outline:2px solid #f2d17d;outline-offset:3px}.building-icon{font-size:48px;filter:drop-shadow(0 4px 2px #405a3b30);z-index:1}.building-card strong{font-size:13px;z-index:1;color:#244b37}.building-card small{font-size:10px;z-index:1}.building-status{top:10px;left:9px;z-index:2}.building-enter{font-size:10px;font-weight:900;color:#47774c;margin-top:4px;z-index:1}.building-card:disabled .building-enter{color:#7e887a}.mini-progress{z-index:1}.city-ground{height:28px;background:linear-gradient(#83a96d,#547b50);border-top:5px solid #b8d28f}.gate-locked,.gate-open{position:absolute;z-index:4;bottom:32px;left:50%;transform:translateX(-50%);width:170px;min-height:100px;border:3px solid #d6bd7d;border-radius:45px 45px 13px 13px;background:linear-gradient(145deg,#426b51,#1c4937);color:#fff8dc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 8px 0 #34583d,0 0 25px #f3d77a30}.gate-locked>span,.gate-open>span{font-size:26px}.gate-locked b,.gate-open b{font-size:13px}.gate-locked small,.gate-open small{font-size:9px;color:#e7d9ad}.gate-lock{position:absolute;top:27px;left:12px;font-size:13px}.gate-open{cursor:pointer;border-color:#f3d477;background:linear-gradient(145deg,#d6a844,#91672c);box-shadow:0 8px 0 #765326,0 0 35px #ffe28c99;animation:gateGlow 1.8s infinite}.gate-open:hover{filter:brightness(1.12);transform:translateX(-50%) translateY(-4px)}
+@keyframes litPulse{0%,100%{filter:drop-shadow(0 0 0 #f8d87800)}50%{filter:drop-shadow(0 0 9px #ffe28c)}}@keyframes gateGlow{0%,100%{box-shadow:0 8px 0 #765326,0 0 20px #ffe28c66}50%{box-shadow:0 8px 0 #765326,0 0 40px #ffe28ccc}}
+.city-legend{color:#647968;flex-wrap:wrap}.city-bottom-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px;margin-top:18px}.keys-panel{margin-top:0;background:#fffef8;border-color:#dbe6d5;min-height:94px}.keys-panel h3{color:#244d37}.key-slot{border-color:#c8d5c2;background:#edf1e5}.key-slot.filled{border-color:#e5c46c;background:#fff1bd;box-shadow:0 3px 0 #e0c77f,0 0 12px #f1d98755}.guide-card{display:flex;align-items:center;gap:12px;background:#fffef8;border:1.5px solid #dbe6d5;border-radius:17px;padding:13px 16px;box-shadow:var(--shadow)}.guide-avatar{width:48px;height:48px;flex:0 0 auto;border-radius:15px;background:#e9efdc;display:grid;place-items:center;font-size:28px}.guide-card b{color:#315b40;font-size:12px}.guide-card p{margin:3px 0 0;color:#718176;font-size:11px;line-height:1.8}
+.back-btn{background:#fffef8;border-color:#dbe6d5;color:#315b40}.building-hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#fffef8,#f0f5e8);border:1.5px solid #dbe6d5;animation:enterRoom .45s ease}.building-hero:after{content:'✦';position:absolute;left:7%;top:-22px;font-size:100px;color:#e6d69e35;pointer-events:none}.building-emoji{background:linear-gradient(145deg,#eaf1df,#d7e7ce);border-color:#d2e1c8;box-shadow:inset 0 0 0 5px #fff9}.building-hero h2{color:#204b36}.building-badge{margin-right:auto;align-self:flex-start;background:#e8f0df;border:1px solid #d2e2c7;color:#4d774e;padding:7px 11px;border-radius:30px;font-size:10px;font-weight:900;white-space:nowrap}.guide-tip{display:flex;align-items:center;gap:10px;background:#fdf4d9;border:1px solid #eedba5;border-radius:13px;padding:10px 14px;margin:0 0 15px;color:#765e2c}.guide-tip>span{font-size:22px}.guide-tip p{margin:0;font-size:12px;line-height:1.8}.tabs{gap:10px}.tab{background:#e9eee2;border:1px solid #d6e2d1;color:#607766}.tab.active{background:#2f7048;border-color:#2f7048;box-shadow:0 3px 0 #1c4d32}.content-panel{background:#fffef8;border-color:#dbe6d5}.content-panel h3{color:#244d37}.summary-content{color:#455f4d}.challenge-top h3{margin:4px 0}.question-card-pop{animation:questionIn .35s ease}.question-number{display:inline-block;background:#e8f0df;color:#47744b;border-radius:30px;padding:5px 12px;font-size:11px;font-weight:900}.question-text{color:#213f32}.answers{gap:13px}.answer-btn{background:#fbfcf5;border:1.5px solid #dce6d4;box-shadow:0 3px 0 #e6ebdf;font-weight:700;line-height:1.8}.answer-btn:hover{border-color:#78a77c;background:#f0f6e9;transform:translateY(-2px)}.answer-btn.correct{background:#e3f2df;border-color:#73a86f;color:#285b36;box-shadow:0 3px 0 #bad4b3}.answer-btn.wrong{background:#fae9e2;border-color:#d98d7a;color:#934c3d;box-shadow:0 3px 0 #e8c6ba}.feedback{line-height:1.9}.feedback.success{background:#e7f3df;color:#315f3b;border-color:#c7dfbd}.round-complete,.building-complete{text-align:center;padding:22px 12px}.round-complete>div,.unlock-burst{font-size:48px;animation:popIn .55s ease}.round-complete h3,.building-complete h3{font-size:24px;color:#285b3a;margin:8px 0}.round-complete p,.building-complete p{color:#6e806f;line-height:1.9}.unlock-burst{display:inline-grid;place-items:center;width:90px;height:90px;border-radius:50%;background:#fff0bc;box-shadow:0 0 0 10px #f8e7b8aa}.quest-track{height:7px}.final-screen .portal{border-color:#e7bf58;background:radial-gradient(circle,#fff8d9,#f1d58c);box-shadow:0 0 0 10px #e8d9a655,0 0 50px #edca6b88,inset 0 0 20px #e6b95f66;animation:portalPulse 2s infinite}.portal span{animation:spinSlow 8s linear infinite}.final-guide{background:#fff3d4;border:1px solid #ead7a1;border-radius:12px;padding:11px;margin:17px auto;color:#735c2c;font-size:13px}.victory-screen{background:radial-gradient(circle at 50% 20%,#fff8dc,transparent 55%);border-radius:28px;padding:30px 15px}.victory-icon{filter:drop-shadow(0 7px 6px #c39c4b55);animation:popIn .7s ease}.victory-ribbon{background:#eaf2df;color:#3e7046;border:1px solid #d3e5c9;border-radius:14px;padding:13px;font-weight:800}.victory-stats div{background:#fffef8;border-color:#dbe6d5}.victory-stats strong{color:#36754b}.input-error{border-color:#d47d68!important;box-shadow:0 0 0 4px #d47d6822!important;animation:shake .25s}.hidden{display:none!important}
+@keyframes enterRoom{from{opacity:0;transform:translateY(15px) scale(.985)}to{opacity:1;transform:none}}@keyframes questionIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes popIn{0%{transform:scale(.65);opacity:0}75%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}@keyframes portalPulse{0%,100%{box-shadow:0 0 0 10px #e8d9a655,0 0 30px #edca6b66,inset 0 0 20px #e6b95f66}50%{box-shadow:0 0 0 15px #e8d9a655,0 0 55px #edca6bcc,inset 0 0 25px #e6b95f88}}@keyframes spinSlow{to{transform:rotate(360deg)}}@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@media(max-width:760px){.brand small{display:none}.welcome-screen{gap:8px}.welcome-art{height:270px}.castle{font-size:93px;top:43px}.welcome-city{font-size:39px;bottom:44px}.welcome-city span:nth-child(2){font-size:50px}.welcome-copy h1{font-size:43px}.story-chips span{font-size:10px}.mission-strip{padding:11px;gap:9px}.mission-symbol{width:39px;height:39px}.mission-strip p{font-size:10px}.mission-count{font-size:10px;padding:6px 8px}.city-scene{min-height:690px;padding:48px 14px 125px}.building-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.building-card{min-height:157px;padding-top:22px}.building-icon{font-size:42px}.city-river{top:57%}.road-one{top:54%}.road-two{top:78%}.road-three{top:42%}.gate-locked,.gate-open{bottom:35px;width:155px}.city-bottom-grid{grid-template-columns:1fr}.keys-panel{gap:12px}.guide-card{padding:12px}.building-hero{align-items:flex-start;flex-wrap:wrap}.building-badge{margin-right:0;margin-top:4px}.building-hero-copy{flex:1;min-width:0}.building-emoji{width:62px;height:62px;font-size:34px}.building-hero h2{font-size:21px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{padding:9px 7px;font-size:12px}.question-text{font-size:18px}.answers{grid-template-columns:1fr}.city-legend{gap:8px 14px}.victory-stats{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ===== EduCity: buildings + team names + certificates + city simulation ===== */
+/* buildings */
+.bsvg{width:100%;height:auto;display:block;transition:filter .8s}
+.bsvg .bb{fill:#8fa196;stroke:#27483a;stroke-width:2;transition:fill .8s}
+.bsvg .br{fill:var(--roof);stroke:#27483a;stroke-width:1.5}
+.bsvg .win{fill:#1c2b27;stroke:#16231f;stroke-width:1;transition:fill .8s}
+.bsvg .dr{fill:#7a5a3a;stroke:#27483a;stroke-width:1.5}
+.bsvg .wt{fill:#8db8bd;stroke:#27483a;stroke-width:1.5}
+.bsvg .ln{fill:none;stroke:#27483a;stroke-width:2.5}
+.bsvg .gr{fill:#4e7a52}
+.bsvg text{font-family:'Cairo','Segoe UI',Tahoma,'Noto Naskh Arabic',Arial,sans-serif;fill:#fff;font-weight:900}
+.bsign{display:block;max-width:100%;background:#183f32;color:#f6e7b0;border:2px solid #edc46c;border-radius:9px;padding:3px 9px;margin:0 auto 6px;font-size:12px;font-weight:900;line-height:1.5;text-align:center;transition:.8s}
+.lit .bsign{background:#edc46c;color:#183f32;border-color:#fff3c4;box-shadow:0 0 14px #ffd96b88}
+.lit .bsvg .bb{fill:#fff6dc}
+.lit .bsvg .win{fill:#ffd96b;filter:drop-shadow(0 0 3px #ffd96b)}
+.bsvg{filter:brightness(.62) saturate(.6)}
+.lit .bsvg{filter:drop-shadow(0 0 10px #ffd96b88)}
+.building-grid .building-card{min-height:0;padding:0;background:none;border:0;box-shadow:none;border-radius:0;gap:3px;overflow:visible;animation:none;outline:none}
+.building-grid .building-card:before,.building-grid .building-card:after{content:none!important}
+.building-grid .building-card.completed{background:none;box-shadow:none;border:0;animation:none}
+.building-grid .building-card:hover:not(:disabled){transform:translateY(-8px) scale(1.04);box-shadow:none}
+.building-grid .building-card:disabled{background:none;box-shadow:none}
+.building-grid .building-card.available:not(.lit) .bsvg{filter:brightness(.85) saturate(.8) drop-shadow(0 0 8px #f2d17d)}
+.building-grid .building-card small{color:#f3f0d8;text-shadow:0 1px 3px #0008;font-weight:700}
+.building-grid .building-status{top:-6px;left:2px}
+/* team modal */
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#0d231cb8;padding:16px}
+.modal-box{width:min(94vw,430px);background:#fffef8;border:3px solid #edc46c;border-radius:20px;padding:24px;box-shadow:0 20px 50px #0007;animation:popIn .35s ease}
+.modal-box h3{margin:0 0 4px;color:#183f32;font-size:22px}
+.modal-box p{margin:0 0 12px;color:#71877a;font-size:13px}
+.modal-box input{display:block;width:100%;margin:9px 0;padding:12px 14px;border:1.5px solid #cbdac7;border-radius:12px;font:inherit;background:#fffef8;color:#203b32;outline:none}
+.modal-box input:focus{border-color:#39734e;box-shadow:0 0 0 4px #39734e22}
+.modal-actions{display:flex;gap:10px;align-items:center;margin-top:8px}
+.modal-actions .primary-btn{margin-top:0}
+.modal-actions .back-btn{margin:0}
+/* certificates */
+.certs{display:grid;gap:14px;margin-top:16px}
+.cert{position:relative;max-width:520px;width:100%;margin:0 auto;padding:22px 16px 18px;border:6px double #c89b3c;border-radius:14px;background:linear-gradient(145deg,#fffdf2,#fbf0cf);text-align:center;color:#183f32;box-shadow:0 8px 22px #7a5a1a22}
+.cert h4{margin:2px 0 6px;font-size:26px;color:#183f32}
+.cert p{margin:3px 0;color:#71877a;font-size:13px}
+.cert-seal{font-size:42px;line-height:1}
+.cert-name{font-size:30px;font-weight:900;color:#bc8247;margin:8px 0;border-bottom:2px dashed #e0c98a;display:inline-block;padding:0 18px}
+.cert b{display:block;margin:6px 0;color:#39734e}
+.cert small{display:block;color:#8a7a52;font-size:11px}
+.cert .primary-btn{padding:8px 16px;font-size:12px;margin-top:10px}
+/* city simulation */
+.victory-screen.sim{max-width:1000px;padding:0;background:none}
+.sim-stage{--bw:150px;position:relative;height:620px;overflow:hidden;border:5px solid #fffdf5;border-radius:27px;background:linear-gradient(#0f2230,#213e50 55%,#2f5a47);box-shadow:0 18px 42px #284b3824;transition:box-shadow 1s}
+.sim-stage:before{content:'✦ ✧ ✦ ✧ ✦ ✧ ✦';position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe9a1;letter-spacing:34px;opacity:.7;text-shadow:0 0 9px #ffe7a2}
+.sim-stage.all{box-shadow:0 0 70px #ffd96bbb}
+.sim-ground{position:absolute;left:4%;top:9%;width:92%;height:84%;border-radius:50%;background:radial-gradient(ellipse,#4f8a5c 0 40%,#35634a 66%,#183f32);border:6px solid #a9c18a;transition:box-shadow 1.2s}
+.sim-stage.all .sim-ground{box-shadow:0 0 90px #ffd96b88}
+.sim-road{position:absolute;left:12%;top:17%;width:76%;height:68%;border-radius:50%;border:5px dashed #e9d5a5aa}
+.sim-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:76px;filter:drop-shadow(0 6px 4px #0006);transition:filter 1s}
+.sim-stage.all .sim-center{filter:drop-shadow(0 0 22px #ffd96b)}
+.sim-b{position:absolute;width:var(--bw);transform:translate(-50%,-50%)}
+.sim-b .bsign{font-size:11px;padding:2px 7px}
+.hero-box{text-align:center;margin:22px auto 0;opacity:0;transform:translateY(16px);transition:opacity 1s,transform 1s}
+.hero-box.show{opacity:1;transform:none}
+.hero-box .victory-icon{font-size:72px}
+.hero-box h2{font-size:34px;margin:4px 0;color:#183f32}
+.hero-name{display:inline-block;font-size:26px;font-weight:900;color:#bc8247;background:#fff3d4;border:2px solid #edc46c;border-radius:30px;padding:6px 26px;margin:6px 0}
+@media(max-width:760px){.sim-stage{--bw:100px;height:640px}.sim-b .bsign{font-size:8px}.sim-center{font-size:46px}.hero-box h2{font-size:25px}.building-grid .building-card small{font-size:9px}}
+
+</style>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar"><a class="brand" href="#" aria-label="EduCity"><span class="brand-icon">✦</span> EduCity <small>مدينة المعرفة</small></a>
+    <div class="top-stats"><span>⭐ <b id="totalPoints">0</b> نقطة</span><span>🔑 <b id="keyCount">0</b>/8</span></div>
+  </header>
+  <main>
+    <section id="welcomeScreen" class="screen welcome-screen">
+      <div class="welcome-copy"><span class="eyebrow">THE CITY NEEDS A HERO</span><h1>النور اختفى…<br><span>والمدينة بتناديك!</span></h1>
+        <p>في مدينة التعليم انطفأت أنوار المعرفة. مهمتك استكشاف المباني الثمانية، اجتياز تحدياتها، وجمع مفاتيح النور لإعادة الحياة إلى المدينة.</p>
+        <div class="story-chips"><span>🗺️ 8 مناطق للاستكشاف</span><span>🧩 119 سؤالًا</span><span>🏆 بوابة نهائية</span></div>
+        <label for="studentName">اسم قائد المهمة</label><input id="studentName" maxlength="24" placeholder="اكتب اسمك هنا" autocomplete="name">
+        <button class="primary-btn" id="startBtn">ابدأ مهمة الإنقاذ <span>←</span></button>
+        <p class="save-hint">💾 تقدمك بيتحفظ تلقائيًا على نفس الجهاز.</p>
+      </div>
+      <div class="welcome-art"><div class="welcome-moon">☾</div><div class="welcome-stars">✦　·　✧　　✦</div><div class="castle">🏰</div><div class="welcome-city"><span>🏫</span><span>🏛️</span><span>🏢</span><span>🏥</span></div><div class="light-beam"></div><div class="art-caption">كل إجابة صحيحة… بتعيد النور للمدينة</div></div>
+    </section>
+
+    <section id="cityScreen" class="screen hidden">
+      <div class="section-heading"><div><span class="eyebrow">WELCOME BACK, HERO</span><h2>خريطة مدينة التعليم</h2><p id="helloStudent">أهلًا بك في مهمة الإنقاذ!</p></div>
+        <div class="progress-card"><span>مستوى إنقاذ المدينة</span><strong id="cityProgress">0%</strong><div class="progress-track"><i id="cityProgressBar"></i></div></div>
+      </div>
+      <div class="mission-strip"><div class="mission-symbol">🧭</div><div><b>مهمتك الحالية</b><p id="missionText">ابدأ من مبنى أساسيات التدريس، واجمع أول مفتاح نور.</p></div><span class="mission-count" id="missionCount">0 / 8</span></div>
+      <div class="city-scene" id="cityScene"><div class="city-sky"><span class="star s1">✦</span><span class="star s2">✧</span><span class="star s3">✦</span><span class="cloud cloud-a">☁</span><span class="cloud cloud-b">☁</span></div>
+        <div class="city-river"></div><div class="road road-one"></div><div class="road road-two"></div><div class="road road-three"></div>
+        <div class="city-landmark landmark-one">🌳</div><div class="city-landmark landmark-two">🌲</div><div class="city-landmark landmark-three">⛲</div>
+        <div id="buildingGrid" class="building-grid"></div><div class="city-ground"></div>
+        <div class="gate-locked" id="gateLocked"><span>🚪</span><b>بوابة النور</b><small>اجمع المفاتيح الثمانية لفتحها</small><div class="gate-lock">🔒</div></div>
+        <button class="gate-open hidden" id="openGateBtn"><span>✨</span><b>بوابة النور</b><small>كل المفاتيح اكتملت — افتح البوابة!</small></button>
+      </div>
+      <div class="city-legend"><span>🌑 لم تبدأ بعد</span><span>🔓 متاح للاستكشاف</span><span>✨ اكتمل وأضاء</span><span>🔒 مغلق مؤقتًا</span></div>
+      <div class="city-bottom-grid"><div class="keys-panel"><div><h3>مفاتيح المعرفة</h3><p>كل مبنى مكتمل يمنحك مفتاحًا مضيئًا.</p></div><div id="keysTray" class="keys-tray"></div></div>
+        <aside class="guide-card"><div class="guide-avatar">🦉</div><div><b>مرشد المدينة «حكيم»</b><p id="guideMessage">أهلًا يا بطل! جاوب صح عشان تجمع مفاتيح النور. ولو أخطأت، تقدر تحاول تاني.</p></div></aside></div>
+    </section>
+
+    <section id="buildingScreen" class="screen hidden">
+      <button class="back-btn" id="backToCity">← العودة إلى المدينة</button>
+      <div class="building-hero"><div class="building-emoji" id="buildingEmoji">🏛️</div><div class="building-hero-copy"><span class="eyebrow">KNOWLEDGE ZONE</span><h2 id="buildingTitle"></h2><p id="buildingSubtitle"></p><div class="building-progress-wrap"><span id="buildingProgressLabel">إنجاز المبنى: 0%</span><div class="progress-track"><i id="buildingProgressBar"></i></div></div></div><div class="building-badge" id="buildingBadge">منطقة معرفة</div></div>
+      <div class="guide-tip"><span>🦉</span><p id="buildingGuide">مرحبًا بك! اقرأ ملخص المنطقة أولًا، وبعدها ابدأ التحدي.</p></div>
+      <div class="tabs"><button class="tab active" data-tab="summary">📚 غرفة المعرفة</button><button class="tab" data-tab="challenge">⚔️ غرفة التحدي</button></div>
+      <article id="summaryPanel" class="content-panel"><h3>📚 اكتشف أسرار هذا المبنى</h3><div id="summaryContent" class="summary-content"></div><p class="source-note">ملخص تعليمي مستند إلى موضوعات كتاب المقرر.</p><button class="primary-btn" id="goChallenge">أنا مستعد للتحدي ←</button></article>
+      <article id="challengePanel" class="content-panel hidden"><div class="challenge-top"><div><span class="eyebrow">KNOWLEDGE QUEST</span><h3>تحدي المعرفة</h3></div><div class="hearts" id="hearts">❤️ ❤️ ❤️</div></div>
+        <div class="question-progress"><span id="questionCounter">السؤال 1 من 5</span><span id="roundScore">0 نقطة</span></div><div class="progress-track quest-track"><i id="roundProgress"></i></div><div id="questionArea"></div><div id="feedback" class="feedback hidden"></div><button class="primary-btn hidden" id="nextQuestion">التالي ←</button></article>
+    </section>
+
+    <section id="finalScreen" class="screen final-screen hidden"><div class="portal"><span>✦</span></div><span class="eyebrow">THE LAST CHALLENGE</span><h2>بوابة النور الذهبية</h2><p>جمعت مفاتيح المعرفة الثمانية! بقي الاختبار الأخير لتعود الإضاءة إلى كل المدينة.</p><div class="final-guide">🦉 حكيم: ركّز في كل سؤال… دي آخر خطوة في مهمتك!</div><div id="finalQuestionArea" class="content-panel"></div><div id="finalFeedback" class="feedback hidden"></div><button class="primary-btn hidden" id="nextFinal">التالي ←</button></section>
+    <section id="victoryScreen" class="screen victory-screen hidden"><div class="victory-icon">🏆</div><span class="eyebrow">CITY RESTORED</span><h2>أنت بطل مدينة التعليم!</h2><p id="victoryMessage">عادت الأنوار بفضلك!</p><div class="victory-stats"><div><strong id="finalPoints">0</strong><span>النقاط</span></div><div><strong>8/8</strong><span>المفاتيح</span></div><div><strong id="finalCorrectStat">0/10</strong><span>الاختبار النهائي</span></div></div><div class="victory-ribbon">🌟 المدينة أضاءت من جديد بفضل شجاعتك ومعرفتك 🌟</div><button class="primary-btn" id="restartBtn">العودة للبداية ↻</button></section>
+  </main>
+  <footer>EduCity <span>•</span> اتعلم، اتحدى نفسك، وأنقذ المدينة</footer>
+
+<script>
+window.EDUCITY_DATA = [{"title": "أساسيات التدريس", "short": "مفاهيم التدريس والتعليم والتعلم", "icon": "🏛️", "summary": "يتناول هذا القسم أساسيات عملية التدريس: المدخلات والعمليات والمخرجات، والتغذية الراجعة، والتمييز بين الاستراتيجية والطريقة والأسلوب، ومفهوم التعلم والتقويم.", "questions": [{"type": "tf", "question": "تساهم التغذية الراجعة في تعزيز استجابات الطالب", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b1-q1"}, {"type": "tf", "question": "يتطلب التدريس الفعال تقييم الأداء بشكل دوري", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b1-q2"}, {"type": "tf", "question": "التدريس هو عملية تنظيم وتخطيط من قبل المعلم لتسهيل اكتساب المعارف للطالب", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b1-q3"}, {"type": "tf", "question": "المدخلات في عملية التدريس تشمل فقط المنهج الدراسي والمواد التعليمية", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b1-q4"}, {"type": "tf", "question": "التغذية الراجعة هي عملية تصحيح الأخطاء فقط دون النظر في مدى تطور الطالب", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b1-q5"}, {"type": "tf", "question": "الطريقة هي جزء من الاستراتيجية، حيث توضح كيفية تنفيذ الأساليب المستخدمة", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b1-q6"}, {"type": "tf", "question": "الأسلوب في التدريس هو مجموعة من الأهداف والإجراءات التعليمية", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b1-q7"}, {"type": "tf", "question": "المدخلات تشمل خصائص المعلم وبيئة الفصل", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b1-q8"}, {"type": "tf", "question": "التدريس هو العملية التي تقوم بها المدرسة فقط، ولا يشمل التعليم المنزلي أو التفاعلات خارج الفصل", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b1-q9"}, {"type": "tf", "question": "التغذية الراجعة تتعلق فقط بتقويم مدى تحقيق الأهداف التعليمية دون النظر في العملية التعليمية", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b1-q10"}, {"type": "tf", "question": "الاستراتيجية هي خطة طويلة الأمد تتضمن الأهداف والإجراءات لتحقيق نتائج تعليمية محددة", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b1-q11"}, {"type": "tf", "question": "التعليم يختلف عن التدريس في أنه يمكن أن يحدث خارج المدرسة في أي وقت", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b1-q12"}, {"type": "tf", "question": "الأسلوب هو الجزء الأكثر عمومية من الطريقة في عملية التدريس", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b1-q13"}, {"type": "tf", "question": "التعلم هو الجهود الذاتية التي يقوم بها المتعلم لاكتساب المعرفة والمهارات", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b1-q14"}, {"type": "tf", "question": "المدخلات تشمل جميع العناصر التي تدخل في عملية التدريس، بما في ذلك الأهداف والبيئة والموارد", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b1-q15"}, {"type": "tf", "question": "الطريقة هي الوسيلة التي يستخدمها المعلم لنقل المحتوى التعليمي إلى الطالب، ولا تتعلق بكيفية تنفيذها", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b1-q16"}, {"type": "tf", "question": "التقويم التكويني يركز على تقييم أداء الطالب خلال عملية التعلم لمساعدتهم في تحسين أدائهم", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b1-q17"}, {"type": "tf", "question": "الأسلوب في التدريس يتضمن الإجراءات التفصيلية التي يتبعها المعلم خلال استخدام الطريقة", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b1-q18"}, {"type": "tf", "question": "الاستراتيجية هي المستوى الأكثر تفصيلاً من الطريقة والأسلوب", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b1-q19"}, {"type": "tf", "question": "التغذية الراجعة تقتصر على تصحيح الأخطاء دون النظر إلى مدى تحقيق الأهداف التعليمية", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b1-q20"}, {"type": "tf", "question": "العمليات في عملية التدريس تتعلق فقط بالأنشطة التي تحدث داخل الفصل الدراسي", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b1-q21"}, {"type": "tf", "question": "التعلم هو تغير ثابت في سلوك الفرد نتيجة لمجهوداته الذاتية وليس نتيجة للنضج أو الظروف العارضة", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b1-q22"}, {"type": "tf", "question": "التدريس هو عملية غير تفاعلية تحدث بين المعلم والطالب دون تبادل المعلومات", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b1-q23"}, {"type": "tf", "question": "الأسلوب هو النمط الذي يفضله المعلم في تنفيذ الطريقة التعليمية", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b1-q24"}, {"type": "tf", "question": "الطريقة التعليمية هي الخطة الشاملة التي يتبعها المعلم لتحقيق الأهداف التعليمية", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b1-q25"}, {"type": "tf", "question": "التقويم الشامل يركز على تقييم نهاية العملية التعليمية وتحديد مدى تحقيق الأهداف", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b1-q26"}, {"type": "mcq", "question": "أي مما يلي يمثل مدخلًا في عملية التدريس؟", "options": ["خصائص المعلم", "نقاش الطالب", "التغذية الراجعة", "نتائج التفاعل"], "answer": "خصائص المعلم", "explanation": "", "id": "b1-q27"}, {"type": "mcq", "question": "تعتبر التغذية الراجعة جزءًا من:", "options": ["عملية التدريس", "عملية التقويم", "عملية التقييم فقط", "عملية النقاش"], "answer": "عملية التدريس", "explanation": "", "id": "b1-q28"}, {"type": "mcq", "question": "العناصر التي تشملها «المدخلات» في عملية التدريس:", "options": ["المناقشات الصفية والاختبارات", "خصائص المعلم وبيئة الفصل", "طرق التدريس وأساليب التقييم", "مصادر المعرفة والتكنولوجيا"], "answer": "خصائص المعلم وبيئة الفصل", "explanation": "", "id": "b1-q29"}, {"type": "mcq", "question": "المقصود بـ«التغذية الراجعة» في التدريس:", "options": ["النظر في مستوى التغيرات السلوكية وتعديل النظام", "تحديد الأهداف التعليمية", "التفاعل بين المعلم والطالب", "تطبيق تقنيات ووسائل تعليمية"], "answer": "النظر في مستوى التغيرات السلوكية وتعديل النظام", "explanation": "", "id": "b1-q30"}, {"type": "mcq", "question": "في عملية التدريس، ماذا تعني «المخرجات»؟", "options": ["التفاعلات بين الطالب والمعلم", "نتائج التفاعلات التي تحدث بين المدخلات", "الأهداف التعليمية", "الاستراتيجيات والأساليب المتبعة"], "answer": "نتائج التفاعلات التي تحدث بين المدخلات", "explanation": "", "id": "b1-q31"}, {"type": "mcq", "question": "أي من التالي يعتبر الأكثر شمولًا في التدريس؟", "options": ["الأسلوب", "الطريقة", "الاستراتيجية", "التقنية"], "answer": "الاستراتيجية", "explanation": "", "id": "b1-q32"}, {"type": "mcq", "question": "الفائدة الرئيسية من تحديد الاستراتيجية المناسبة للتدريس:", "options": ["تحديد طريقة التدريس المناسبة", "تحديد الأسلوب الأنسب للمعلم", "تحسين فعالية طرق التدريس والأساليب المستخدمة", "اختيار نوع من الأساليب فقط"], "answer": "تحسين فعالية طرق التدريس والأساليب المستخدمة", "explanation": "", "id": "b1-q33"}], "id": 0}, {"title": "خرائط المفاهيم", "short": "تنظيم المفاهيم والعلاقات", "icon": "🗺️", "summary": "خرائط المفاهيم تمثيل تصويري للمفاهيم والأفكار، وتنظمها بصورة هرمية من العام إلى الخاص، مع خطوط أو وصلات توضح العلاقات بينها. وتُستخدم في تنظيم المعلومات وتلخيص المحتوى وتوضيح الروابط بين المفاهيم.", "questions": [{"type": "tf", "question": "تساعد خرائط المفاهيم المعلم في تخطيط عملية التدريس", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b2-q1"}, {"type": "tf", "question": "لا يتطلب استخدام خرائط المفاهيم مهارات خاصة", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b2-q2"}, {"type": "tf", "question": "يمكن استخدام خرائط المفاهيم في تلخيص المحتوى العلمي", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b2-q3"}, {"type": "tf", "question": "تساعد خرائط المفاهيم على تنظيم المعلومات بطريقة هرمية", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b2-q4"}, {"type": "tf", "question": "يمكن استخدام خرائط المفاهيم في توضيح العلاقات بين المفاهيم", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b2-q5"}, {"type": "tf", "question": "لا تسهم خرائط المفاهيم في تحسين الفهم لدى الطالب", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b2-q6"}, {"type": "mcq", "question": "يستفيد المعلم من استخدام خرائط المفاهيم في:", "options": ["إرشادات لاختيار الأنشطة التعليمية", "تقديم وسيلة لتقييم فهم الطالب", "تحديد مستوى العمق المناسب للمحتوى", "كل ما سبق"], "answer": "كل ما سبق", "explanation": "", "id": "b2-q7"}, {"type": "mcq", "question": "الخطوة الأولى في استخدام خرائط المفاهيم:", "options": ["تحديد المفاهيم الرئيسية", "إعداد قائمة بالمفاهيم", "اختيار الموضوع المراد", "تصنيف المفاهيم"], "answer": "اختيار الموضوع المراد", "explanation": "", "id": "b2-q8"}, {"type": "mcq", "question": "إحدى مميزات استخدام خرائط المفاهيم في التعليم:", "options": ["تنظيم المعلومات بشكل غير هرمي", "تحفيز التفكير العشوائي", "تسهيل استرجاع المعلومات", "تعزيز الفهم الضحل"], "answer": "تسهيل استرجاع المعلومات", "explanation": "", "id": "b2-q9"}, {"type": "mcq", "question": "أحد أهداف استخدام استراتيجية خرائط المفاهيم في التعليم:", "options": ["توجيه المشاعر", "تصميم المواقف التعليمية", "تمييز المفاهيم الجديدة", "جمع البيانات"], "answer": "تمييز المفاهيم الجديدة", "explanation": "", "id": "b2-q10"}, {"type": "mcq", "question": "استراتيجية تدريس تستخدم لربط المعلومات الجديدة بالمعلومات السابقة:", "options": ["التدريس التبادلي", "التعليم الإلكتروني", "التعلم بالمشاريع", "خرائط المفاهيم"], "answer": "خرائط المفاهيم", "explanation": "", "id": "b2-q11"}], "id": 1}, {"title": "استراتيجية KWL", "short": "ماذا أعرف؟ ماذا أريد أن أعرف؟ ماذا تعلمت؟", "icon": "💡", "summary": "تقوم استراتيجية KWL على ثلاثة أعمدة: K لما يعرفه المتعلم مسبقًا، وW لما يريد معرفته، وL لما تعلمه. وتُستخدم قبل القراءة وأثناءها وبعدها لربط المعرفة السابقة بالجديدة ومتابعة ما تعلمه الطالب.", "questions": [{"type": "tf", "question": "استراتيجية KWL تتضمن معرفة ماذا نعرف، ماذا نريد معرفة، وماذا تعلمنا", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b3-q1"}, {"type": "tf", "question": "استراتيجية KWL تستخدم فقط في المراحل التعليمية الابتدائية", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b3-q2"}, {"type": "tf", "question": "استراتيجية KWL تساعد في ربط المعلومات السابقة بالمعلومات الجديدة وتساعد في تنمية التفكير", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b3-q3"}, {"type": "mcq", "question": "الهدف الرئيسي من استخدام استراتيجية KWL في الفصول الدراسية:", "options": ["تحسين تقديم المحتوى", "تحفيز الطالب على التفكير والتفاعل مع المحتوى", "تقليل الوقت المستغرق في التدريس", "تحديد مدى فهم الطالب للمفاهيم"], "answer": "تحفيز الطالب على التفكير والتفاعل مع المحتوى", "explanation": "", "id": "b3-q4"}, {"type": "mcq", "question": "الدور الذي تلعبه مرحلة K في استراتيجية KWL:", "options": ["توثيق المعلومات المكتسبة", "تحديد الأهداف التعليمية", "تسجيل المعرفة السابقة حول الموضوع", "كتابة الأسئلة الجديدة"], "answer": "تسجيل المعرفة السابقة حول الموضوع", "explanation": "", "id": "b3-q5"}, {"type": "mcq", "question": "المكونات الرئيسية لاستراتيجية KWL:", "options": ["المعرفة السابقة، المعرفة المقصودة، المعرفة المكتسبة", "الأهداف، التقنيات، الوسائل", "المدخلات، العمليات، المخرجات", "الأسلوب، الطريقة، الاستراتيجية"], "answer": "المعرفة السابقة، المعرفة المقصودة، المعرفة المكتسبة", "explanation": "", "id": "b3-q6"}, {"type": "mcq", "question": "أي من التالي هو من أدوار المعلم في استراتيجية KWL؟", "options": ["تنظيم النقاشات وحفظ المعلومات السابقة", "تقديم العرض النهائي للتقييم", "توجيه الطالب نحو معرفة جديدة وتعليمهم كيفية استخدام الجدول", "تصحيح الأخطاء بناءً على معرفته السابقة"], "answer": "توجيه الطالب نحو معرفة جديدة وتعليمهم كيفية استخدام الجدول", "explanation": "", "id": "b3-q7"}, {"type": "mcq", "question": "الهدف من مرحلة «ما بعد القراءة» في استراتيجية KWL:", "options": ["وضع الأسئلة لتحديد الأهداف", "تلخيص ما تعلمه الطالب من قراءة الموضوع", "تنظيم المعلومات السابقة", "قراءة النص وتحليل المعلومات"], "answer": "تلخيص ما تعلمه الطالب من قراءة الموضوع", "explanation": "", "id": "b3-q8"}, {"type": "mcq", "question": "المرحلة الأولى في استراتيجية KWL:", "options": ["تحديد ما نريد أن نعرفه", "كتابة ما نعرفه بالفعل", "تسجيل ما تعلمناه", "تقييم المعلومات المكتسبة"], "answer": "كتابة ما نعرفه بالفعل", "explanation": "", "id": "b3-q9"}, {"type": "mcq", "question": "الهدف من استخدام العمود الأول في استراتيجية KWL:", "options": ["تسجيل المعلومات التي نريد تعلمها", "كتابة المعلومات التي تعلمناها", "تدوين المعرفة السابقة", "توثيق استنتاجاتنا"], "answer": "تدوين المعرفة السابقة", "explanation": "", "id": "b3-q10"}, {"type": "mcq", "question": "أي من الخطوات التالية تخص مرحلة What do we want to learn في استراتيجية KWL؟", "options": ["تحديد المعلومات السابقة", "تسجيل المعلومات المكتسبة", "كتابة الأسئلة التي نريد إجابتها", "تقييم ما تعلمناه"], "answer": "كتابة الأسئلة التي نريد إجابتها", "explanation": "", "id": "b3-q11"}, {"type": "mcq", "question": "في استراتيجية KWL، ماذا يتم في العمود الثالث؟", "options": ["كتابة الأسئلة التي لم يتم الإجابة عليها", "تسجيل المعرفة السابقة", "تدوين المعلومات التي تعلمناها", "تحديد الأهداف التعليمية"], "answer": "تدوين المعلومات التي تعلمناها", "explanation": "", "id": "b3-q12"}, {"type": "mcq", "question": "الغرض من مرحلة What did we learn؟", "options": ["تحديد المعلومات التي نحتاجها", "كتابة الأسئلة التي لدينا", "تقييم مدى تحقيق الأهداف وتوثيق المعلومات المكتسبة", "تقييم الأداء العام للطالب"], "answer": "تقييم مدى تحقيق الأهداف وتوثيق المعلومات المكتسبة", "explanation": "", "id": "b3-q13"}, {"type": "mcq", "question": "يمكن استخدام نتائج العمود الثاني من جدول KWL:", "options": ["لتعديل أهداف الدرس", "لتحديد المعلومات السابقة", "لمقارنة المعلومات التي نريد تعلمها بالمعلومات التي تم تعلمها", "لتسجيل المعلومات المكتسبة"], "answer": "لمقارنة المعلومات التي نريد تعلمها بالمعلومات التي تم تعلمها", "explanation": "", "id": "b3-q14"}], "id": 2}, {"title": "التدريس التبادلي", "short": "الحوار وتبادل أدوار التدريس", "icon": "🔄", "summary": "يعرض الكتاب التدريس التبادلي بوصفه استراتيجية تقوم على الحوار وتبادل أدوار التدريس بين المعلم والمتعلمين. ومن مهاراتها التنبؤ وطرح الأسئلة والتوضيح والتلخيص، مع تنظيم العمل ومتابعة تبادل الأدوار.", "questions": [{"type": "tf", "question": "لا يساهم التدريس التبادلي في تطوير القدرة على استنتاج المعلومات", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b4-q1"}, {"type": "tf", "question": "يتضمن التدريس التبادلي أربع استراتيجيات تتعلق بقيادة المناقشة", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b4-q2"}, {"type": "tf", "question": "يساهم التدريس التبادلي في تطوير القدرة على استنتاج المعلومات", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b4-q3"}, {"type": "tf", "question": "تنمية دافعية الطالب نحو التعلم من مميزات استخدام التدريس التبادلي", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b4-q4"}, {"type": "tf", "question": "لا تساعد استراتيجية التدريس التبادلي في تطوير قدرات التفكير المتنوعة", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b4-q5"}, {"type": "tf", "question": "يساهم التدريس التبادلي في تطوير القدرة على استنتاج المعلومات", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b4-q6"}, {"type": "tf", "question": "يجب أن يكون النص المستخدم في التدريس التبادلي مناسبًا لمستوى فهم الطالب", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b4-q7"}, {"type": "tf", "question": "يجب على المعلم مراقبة تبادل الأدوار في التدريس التبادلي", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b4-q8"}, {"type": "mcq", "question": "استراتيجية التدريس التبادلي تعتمد على:", "options": ["التنبؤ", "التوضيح", "كل ما سبق", "توليد الأسئلة"], "answer": "كل ما سبق", "explanation": "", "id": "b4-q9"}, {"type": "mcq", "question": "من خطوات استراتيجية التعليم التبادلي:", "options": ["إعداد فيديو تعليمي", "تقسيم الطلاب إلى مجموعات", "توزيع النصوص الدراسية", "كل ما سبق"], "answer": "كل ما سبق", "explanation": "", "id": "b4-q10"}, {"type": "mcq", "question": "أحد عيوب استراتيجية التدريس التبادلي:", "options": ["الحاجة إلى بيئة تعليمية خاصة", "تنمية ثقة الطلبة بأنفسهم", "تحفيز التفكير الإبداعي", "تقديم التغذية الراجعة"], "answer": "الحاجة إلى بيئة تعليمية خاصة", "explanation": "", "id": "b4-q11"}, {"type": "mcq", "question": "دور المتعلم في استراتيجية التدريس التبادلي:", "options": ["التنبؤ والتوضيح", "التساؤل والتلخيص", "التلخيص والتنبؤ", "كل ما سبق"], "answer": "كل ما سبق", "explanation": "", "id": "b4-q12"}, {"type": "mcq", "question": "التدريس التبادلي يتطلب:", "options": ["إعداد فيديو تعليمي", "إدارة الوقت بعناية", "توجيه الطالب", "كل ما سبق"], "answer": "كل ما سبق", "explanation": "", "id": "b4-q13"}, {"type": "mcq", "question": "استراتيجية تدريس تعتمد على حوار وتبادل أدوار التدريس:", "options": ["حوض السمك", "التدريس التبادلي", "خرائط المفاهيم", "التعليم المقلوب"], "answer": "التدريس التبادلي", "explanation": "", "id": "b4-q14"}, {"type": "mcq", "question": "أحد الأدوار المهمة في استراتيجية التدريس التبادلي هو:", "options": ["تلخيص البيانات", "التوضيح", "التكرار", "التقويم"], "answer": "التوضيح", "explanation": "", "id": "b4-q15"}, {"type": "mcq", "question": "من خطوات دور المعلم في استراتيجية التدريس التبادلي:", "options": ["تقسيم الطلبة إلى مجموعات", "تقديم المحتوى عبر الإنترنت", "استخدام التقنية الحديثة", "إدارة الواجبات الإلكترونية"], "answer": "تقسيم الطلبة إلى مجموعات", "explanation": "", "id": "b4-q16"}], "id": 3}, {"title": "الصف المقلوب", "short": "التعلم قبل الحصة والتطبيق داخلها", "icon": "🏫", "summary": "في الصف المقلوب يطّلع الطالب على المواد التعليمية قبل الحصة، مثل الفيديو أو العرض الذي يعده المعلم، ويسجل ملاحظاته وأسئلته. ويُستثمر وقت الحصة في الأنشطة والمناقشة والتطبيق، مع متابعة المعلم وتقويم الأداء.", "questions": [{"type": "tf", "question": "يمكن تطبيق استراتيجية الصف المقلوب على معظم المقررات الدراسية", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b5-q1"}, {"type": "tf", "question": "تتطلب استراتيجية الصف المقلوب إعداد فيديو أو عرض مقدم من المعلم", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b5-q2"}, {"type": "tf", "question": "يتطلب الصف المقلوب مشاهدة الفيديو من قبل الطالب قبل الحصة الدراسية", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b5-q3"}, {"type": "tf", "question": "يساهم الفيديو التعليمي في تعزيز فهم الطالب للمواد المختلفة", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b5-q4"}, {"type": "tf", "question": "لا تسهم استراتيجية الصف المقلوب في تعزيز التفاعل الصفي", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b5-q5"}, {"type": "tf", "question": "لا يمكن زيادة الوقت المخصص للتعلم مع الصف المقلوب", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b5-q6"}, {"type": "tf", "question": "تعتمد استراتيجية الصف المقلوب على تحديد الأهداف التعليمية والمهارات", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b5-q7"}, {"type": "tf", "question": "تنفيذ الصف المقلوب يعزز مشاركة المتعلمين", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b5-q8"}, {"type": "tf", "question": "تسهل استراتيجية الصف المقلوب عملية التقييم الذاتي والأقران", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b5-q9"}, {"type": "tf", "question": "المرونة والتوجيه في الوقت المناسب من مزايا الصف المقلوب", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b5-q10"}, {"type": "mcq", "question": "دور المتعلم في استراتيجية الصف المقلوب هو:", "options": ["تسجيل الملاحظات والأسئلة", "إعداد مواد تعليمية مطبوعة", "إعداد الأنشطة التعليمية", "تحديد الموضوع"], "answer": "تسجيل الملاحظات والأسئلة", "explanation": "", "id": "b5-q11"}, {"type": "mcq", "question": "الخطوة الأولى لتطبيق استراتيجية الصف المقلوب:", "options": ["تحديد أهداف الدرس", "تكليف الطالب بمهام", "عرض الفيديو", "تقييم الأداء"], "answer": "تحديد أهداف الدرس", "explanation": "", "id": "b5-q12"}, {"type": "mcq", "question": "من خطوات استراتيجية الصف المقلوب:", "options": ["جلوس الطالب في الترتيب", "إعداد المعلم للأنشطة الصفية", "تعيين قائد للمجموعة", "كل ما سبق"], "answer": "إعداد المعلم للأنشطة الصفية", "explanation": "", "id": "b5-q13"}, {"type": "mcq", "question": "من سلبيات الصف المقلوب:", "options": ["توفير الوقت للأنشطة الترفيهية", "تعليم المهارات الحياتية", "تعزيز التعلم الذاتي", "زيادة وقت الشرح"], "answer": "زيادة وقت الشرح", "explanation": "", "id": "b5-q14"}, {"type": "mcq", "question": "أي من العوامل التالية يزيد من كفاءة الفصل المقلوب؟", "options": ["توفير وقت الأنشطة", "تقليل الاعتماد على المعلم", "زيادة التعاون والتفاعل", "تعزيز الفهم المسبق للمادة"], "answer": "توفير وقت الأنشطة", "explanation": "", "id": "b5-q15"}], "id": 4}, {"title": "حوض السمك", "short": "المناقشة والملاحظة والتفاعل", "icon": "🐠", "summary": "تعتمد استراتيجية حوض السمك على تنظيم الطلاب في مجموعة نقاش، غالبًا في دائرة وسط الصف، مع وجود قائد للمجموعة. يحدد المعلم الموضوع والأسئلة، ويدير النقاش ويرشد الطلاب ويقوّم أداءهم، بينما يشارك المتعلمون في النقاش وطرح الآراء وتسجيل الملاحظات والاستماع.", "questions": [{"type": "tf", "question": "يتم جلوس الطلاب في استراتيجية حوض السمك على شكل دائرة في وسط الصف", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b6-q1"}, {"type": "tf", "question": "لا تعتمد استراتيجية حوض السمك على التفاعل بين الطلاب", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b6-q2"}, {"type": "tf", "question": "التعاون بين الطلاب ضرورة في استراتيجية حوض السمك", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b6-q3"}, {"type": "tf", "question": "لا تحتاج استراتيجية حوض السمك إلى قائد للمجموعة", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b6-q4"}, {"type": "tf", "question": "لا يمكن استخدام استراتيجية حوض السمك في تعزيز التفكير النقدي", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b6-q5"}, {"type": "mcq", "question": "دور قائد النقاش في استراتيجية حوض السمك:", "options": ["قيادة النقاش", "تسجيل الملاحظات", "توجيه الأسئلة", "حفظ التوقيت"], "answer": "قيادة النقاش", "explanation": "", "id": "b6-q6"}, {"type": "mcq", "question": "نوع النقاش المستخدم في حوض السمك المغلق يسمى بـ:", "options": ["مجموعة النقاش", "مجموعة السمك المفتوحة", "الخبراء", "المجموعات الكبيرة"], "answer": "مجموعة النقاش", "explanation": "", "id": "b6-q7"}, {"type": "mcq", "question": "أي من الأدوار التالية يقوم بإدارة النقاش في حوض السمك؟", "options": ["المستوضح", "قائد المجموعة", "الناقد", "المراقب"], "answer": "قائد المجموعة", "explanation": "", "id": "b6-q8"}, {"type": "mcq", "question": "تعتبر عملية النقاش في حوض السمك:", "options": ["وسيلة لتطوير مهارات النقاش", "طريقة لتقييم الطالب", "جزءًا من التعليم الإلكتروني", "أسلوبًا للتدريس المباشر"], "answer": "وسيلة لتطوير مهارات النقاش", "explanation": "", "id": "b6-q9"}], "id": 5}, {"title": "التعليم الإلكتروني", "short": "التعلم باستخدام التقنيات الرقمية", "icon": "💻", "summary": "يتناول الكتاب التعليم الإلكتروني وأنماطه ومصادره وبيئته التعليمية. ويمكن أن يتم بصورة مباشرة أو عبر الحاسوب، ويتيح التفاعل والوصول إلى مصادر إلكترونية، كما تشمل مزاياه دعم التعلم الذاتي ومتابعة تقدم المتعلم.", "questions": [{"type": "tf", "question": "التعليم الإلكتروني جزء من التعليم التقليدي", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b7-q1"}, {"type": "tf", "question": "التعليم الإلكتروني يعتمد فقط على الإنترنت", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b7-q2"}, {"type": "tf", "question": "التعليم الإلكتروني غير تفاعلي", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b7-q3"}, {"type": "tf", "question": "يعتبر التعليم الإلكتروني وسيلة لرفع جودة التدريب", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b7-q4"}, {"type": "tf", "question": "لا يمكن استخدام البريد الإلكتروني كوسيلة للتعليم الإلكتروني", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b7-q5"}, {"type": "tf", "question": "لا يمكن للآباء متابعة تقدم أبنائهم من خلال نظام التعليم الإلكتروني", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b7-q6"}, {"type": "tf", "question": "التعليم الإلكتروني غير المباشر يقوم بتقديم المحتوى عبر وسائط", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b7-q7"}, {"type": "tf", "question": "تطوير التعلم الذاتي لدى الطالب يعتبر من مزايا التعليم الإلكتروني", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b7-q8"}, {"type": "mcq", "question": "أي من الأهداف التالية يتناسب مع التعليم الإلكتروني المباشر؟", "options": ["التفاعل الفعال بين المعلم والمتعلم", "تقديم البرامج التعليمية عبر التلفاز", "استخدام البريد الإلكتروني في التعليم", "نشر الكتب التعليمية عبر الإنترنت"], "answer": "التفاعل الفعال بين المعلم والمتعلم", "explanation": "", "id": "b7-q9"}, {"type": "mcq", "question": "تعتمد استراتيجية التعليم الإلكتروني المعتمد على الحاسوب على:", "options": ["التفاعل الفوري بين المعلم والطالب", "استخدام المذياع في التعليم", "استخدام الكمبيوتر كأداة تعليمية", "التدريس المباشر"], "answer": "استخدام الكمبيوتر كأداة تعليمية", "explanation": "", "id": "b7-q10"}, {"type": "mcq", "question": "من أهداف استراتيجية التعليم الإلكتروني:", "options": ["تسهيل التفاعل بين المعلم والطالب", "توفير الكتب الدراسية", "تعزيز التفاعل الإيجابي بين الطالب", "تقليل وقت الشرح"], "answer": "تسهيل التفاعل بين المعلم والطالب", "explanation": "", "id": "b7-q11"}, {"type": "mcq", "question": "أي من المكونات التالية يعد جزءًا من نظام إدارة التعليم الإلكتروني؟", "options": ["البيئة التعليمية", "المذياع", "التلفاز", "الهاتف المحمول"], "answer": "البيئة التعليمية", "explanation": "", "id": "b7-q12"}, {"type": "mcq", "question": "أي نوع من التعليم يعتمد على بث الفيديو عبر الإنترنت؟", "options": ["التعليم بالمذياع", "التعليم بالتلفاز", "التعليم التقليدي", "التعليم الإلكتروني المباشر"], "answer": "التعليم الإلكتروني المباشر", "explanation": "", "id": "b7-q13"}, {"type": "mcq", "question": "من مصادر التعليم الإلكتروني عبر الإنترنت:", "options": ["البريد الإلكتروني", "الصحف الورقية", "المكتبات التقليدية", "الكتب الإلكترونية"], "answer": "البريد الإلكتروني", "explanation": "", "id": "b7-q14"}], "id": 6}, {"title": "فكر – زاوج – شارك", "short": "تفكير فردي ثم ثنائي ثم مشاركة", "icon": "🤝", "summary": "تمر الاستراتيجية بثلاث مراحل متتابعة: يفكر الطالب بصورة فردية في السؤال، ثم يتبادل الأفكار مع زميل، ثم يشارك الزوج أو الطلاب نتائج أفكارهم مع الفصل.", "questions": [{"type": "tf", "question": "استراتيجية «فكر-زاوج-شارك» تبدأ بمرحلة التشارك، ثم التفكير الفردي، ثم التبادل مع الزملاء", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b8-q1"}, {"type": "tf", "question": "استراتيجية «فكر-زاوج-شارك» تشمل التفكير الفردي، ثم التشارك الجماعي، ثم المزاوجة الثنائية", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b8-q2"}, {"type": "tf", "question": "استراتيجية «فكر-زاوج-شارك» يمكن استخدامها فقط في المراحل الدراسية العليا", "options": ["صح", "غلط"], "answer": "غلط", "explanation": "", "id": "b8-q3"}, {"type": "mcq", "question": "من مميزات استراتيجية فكر-زاوج-شارك:", "options": ["تعزيز التفكير الفردي فقط", "تشجيع التفاعل التعاوني وتقليل الخوف", "تقليل الوقت المخصص للتفكير", "التركيز على المعلومات النظرية فقط"], "answer": "تشجيع التفاعل التعاوني وتقليل الخوف", "explanation": "", "id": "b8-q4"}, {"type": "mcq", "question": "في استراتيجية فكر-زاوج-شارك، ماذا يحدث في مرحلة «فكر»؟", "options": ["الطلاب يناقشون أفكارهم مع زملائهم", "الطلاب يتبادلون الأفكار مع زميل واحد", "الطلاب يفكرون بشكل فردي حول السؤال المطروح", "الطلاب يعرضون أفكارهم على الفصل"], "answer": "الطلاب يفكرون بشكل فردي حول السؤال المطروح", "explanation": "", "id": "b8-q5"}, {"type": "mcq", "question": "إحدى فوائد استخدام استراتيجية فكر-زاوج-شارك:", "options": ["تقليل الوقت المخصص للتفكير الفردي", "زيادة نسبة التفاعل الجماعي وتعزيز التفكير الأعمق", "ضمان عدم مشاركة الجميع في الإجابات", "التركيز على المعلومات النظرية فقط"], "answer": "زيادة نسبة التفاعل الجماعي وتعزيز التفكير الأعمق", "explanation": "", "id": "b8-q6"}, {"type": "mcq", "question": "في استراتيجية فكر-زاوج-شارك، ماذا يحدث في مرحلة «شارك»؟", "options": ["الطلاب يفكرون في السؤال بشكل فردي", "الطلاب يتحدثون مع زميل واحد لتبادل الأفكار", "الطلاب يعرضون نتائج أفكارهم على الفصل بأكمله", "الطلاب يتحدثون مع مجموعة صغيرة من الزملاء"], "answer": "الطلاب يعرضون نتائج أفكارهم على الفصل بأكمله", "explanation": "", "id": "b8-q7"}], "id": 7}];
+window.EDUCITY_FINAL_QUESTIONS = [{"type": "mcq", "question": "أي مما يلي يمثل مدخلًا في عملية التدريس؟", "options": ["خصائص المعلم", "نقاش الطالب", "التغذية الراجعة", "نتائج التفاعل"], "answer": "خصائص المعلم", "explanation": "", "id": "b1-q27"}, {"type": "mcq", "question": "يستفيد المعلم من استخدام خرائط المفاهيم في:", "options": ["إرشادات لاختيار الأنشطة التعليمية", "تقديم وسيلة لتقييم فهم الطالب", "تحديد مستوى العمق المناسب للمحتوى", "كل ما سبق"], "answer": "كل ما سبق", "explanation": "", "id": "b2-q7"}, {"type": "mcq", "question": "الهدف الرئيسي من استخدام استراتيجية KWL في الفصول الدراسية:", "options": ["تحسين تقديم المحتوى", "تحفيز الطالب على التفكير والتفاعل مع المحتوى", "تقليل الوقت المستغرق في التدريس", "تحديد مدى فهم الطالب للمفاهيم"], "answer": "تحفيز الطالب على التفكير والتفاعل مع المحتوى", "explanation": "", "id": "b3-q4"}, {"type": "mcq", "question": "استراتيجية التدريس التبادلي تعتمد على:", "options": ["التنبؤ", "التوضيح", "كل ما سبق", "توليد الأسئلة"], "answer": "كل ما سبق", "explanation": "", "id": "b4-q9"}, {"type": "mcq", "question": "دور المتعلم في استراتيجية الصف المقلوب هو:", "options": ["تسجيل الملاحظات والأسئلة", "إعداد مواد تعليمية مطبوعة", "إعداد الأنشطة التعليمية", "تحديد الموضوع"], "answer": "تسجيل الملاحظات والأسئلة", "explanation": "", "id": "b5-q11"}, {"type": "mcq", "question": "دور قائد النقاش في استراتيجية حوض السمك:", "options": ["قيادة النقاش", "تسجيل الملاحظات", "توجيه الأسئلة", "حفظ التوقيت"], "answer": "قيادة النقاش", "explanation": "", "id": "b6-q6"}, {"type": "mcq", "question": "أي من الأهداف التالية يتناسب مع التعليم الإلكتروني المباشر؟", "options": ["التفاعل الفعال بين المعلم والمتعلم", "تقديم البرامج التعليمية عبر التلفاز", "استخدام البريد الإلكتروني في التعليم", "نشر الكتب التعليمية عبر الإنترنت"], "answer": "التفاعل الفعال بين المعلم والمتعلم", "explanation": "", "id": "b7-q9"}, {"type": "mcq", "question": "من مميزات استراتيجية فكر-زاوج-شارك:", "options": ["تعزيز التفكير الفردي فقط", "تشجيع التفاعل التعاوني وتقليل الخوف", "تقليل الوقت المخصص للتفكير", "التركيز على المعلومات النظرية فقط"], "answer": "تشجيع التفاعل التعاوني وتقليل الخوف", "explanation": "", "id": "b8-q4"}, {"type": "tf", "question": "تساهم التغذية الراجعة في تعزيز استجابات الطالب", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b1-q1"}, {"type": "tf", "question": "تساعد خرائط المفاهيم المعلم في تخطيط عملية التدريس", "options": ["صح", "غلط"], "answer": "صح", "explanation": "", "id": "b2-q1"}];
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const buildings = window.EDUCITY_DATA || [];
+let student = '', points = 0, completed = new Set(), currentBuilding = null;
+let roundQuestions = [], questionIndex = 0, hearts = 3, roundPoints = 0, answered = false;
+let finalQuestions = [], finalIndex = 0, finalCorrect = 0, finalHearts = 3;
+
+function showScreen(id) {
+  ['welcomeScreen','cityScreen','buildingScreen','finalScreen','victoryScreen'].forEach(s => $(s).classList.toggle('hidden', s !== id));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function usedKey(buildingId) { return `educity-used-${student}-${buildingId}`; }
+function readUsed(buildingId) {
+  try { const data = JSON.parse(localStorage.getItem(usedKey(buildingId)) || '[]'); return Array.isArray(data) ? data : []; }
+  catch (_) { return []; }
+}
+function save() {
+  localStorage.setItem('educity-progress', JSON.stringify({student, points, completed:[...completed]}));
+}
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem('educity-progress') || 'null');
+    if (d) { student = d.student || ''; points = Number(d.points) || 0; completed = new Set(d.completed || []); }
+  } catch (_) { /* start with a clean in-memory state */ }
+}
+function getBuildingProgress(building) {
+  if (!building) return {done:0,total:0,pct:0};
+  const total = (building.questions || []).length;
+  const done = Math.min(readUsed(building.id).length, total);
+  return {done,total,pct:total ? Math.round(done/total*100) : 0};
+}
+function updateBuildingProgress() {
+  if (!currentBuilding) return;
+  const p = getBuildingProgress(currentBuilding);
+  $('buildingProgressLabel').textContent = `إنجاز المبنى: ${p.done} من ${p.total} سؤال (${p.pct}%)`;
+  $('buildingProgressBar').style.width = p.pct + '%';
+  $('buildingBadge').textContent = completed.has(currentBuilding.id) ? '✨ منطقة مضيئة' : `${p.done}/${p.total} سؤال`;
+}
+function updateStats() {
+  $('totalPoints').textContent = points;
+  $('keyCount').textContent = completed.size;
+  const pct = Math.round(completed.size / Math.max(buildings.length,1) * 100);
+  $('cityProgress').textContent = pct + '%';
+  $('cityProgressBar').style.width = pct + '%';
+  $('missionCount').textContent = `${completed.size} / ${buildings.length}`;
+  $('keysTray').innerHTML = buildings.map(b => `<span class="key-slot ${completed.has(b.id)?'filled':''}" title="${b.title}">${completed.has(b.id)?'🔑':'?'}</span>`).join('');
+  $('cityScene').dataset.level = completed.size >= 6 ? 'bright' : completed.size >= 3 ? 'growing' : 'dark';
+  const next = buildings.find((b,i) => !completed.has(b.id) && (i===0 || completed.has(buildings[i-1].id)));
+  $('missionText').textContent = completed.size === buildings.length ? 'كل المباني أضاءت! البوابة النهائية أصبحت جاهزة.' : next ? `توجه إلى «${next.title}» واجتز تحدياته لتحصل على مفتاح النور.` : 'أكمل المبنى المتاح لفتح المنطقة التالية.';
+  $('guideMessage').textContent = completed.size === buildings.length ? 'يا لها من رحلة رائعة! البوابة تنتظرك. اضغط عليها لنخوض التحدي الأخير.' : 'كل إجابة صحيحة بتضيف نور للمدينة. ولو أخطأت، مفيش مشكلة… حاول مرة تانية!';
+  $('gateLocked').classList.toggle('hidden', completed.size === buildings.length);
+  $('openGateBtn').classList.toggle('hidden', completed.size !== buildings.length);
+}
+function renderCity() {
+  $('helloStudent').textContent = `مرحبًا يا ${student}، المدينة مستنياك تكمل المهمة!`;
+  $('buildingGrid').innerHTML = buildings.map((b,i) => {
+    const done = completed.has(b.id), unlocked = i===0 || completed.has(buildings[i-1].id), p = getBuildingProgress(b);
+    const state = done ? 'completed' : unlocked ? 'available' : 'locked';
+    return `<button class="building-card ${state}" ${unlocked?'':'disabled'} data-building="${b.id}" aria-label="${b.title}">
+      <span class="building-status">${done?'✅':unlocked?'✨':'🔒'}</span><span class="building-icon">${b.icon}</span>
+      <strong>${b.title}</strong><small>${done?'اكتمل وأضاء':unlocked?`تقدم ${p.pct}% · ${p.done}/${p.total}`:'أكمل المنطقة السابقة'}</small>
+      <span class="mini-progress"><i style="width:${p.pct}%"></i></span><span class="building-enter">${done?'إعادة الاستكشاف':unlocked?'ادخل المنطقة':'مغلق'}</span></button>`;
+  }).join('');
+  document.querySelectorAll('[data-building]').forEach(btn => btn.addEventListener('click', () => openBuilding(Number(btn.dataset.building))));
+  updateStats(); showScreen('cityScreen');
+}
+function openBuilding(id) {
+  currentBuilding = buildings.find(b => Number(b.id) === Number(id));
+  if (!currentBuilding) return;
+  roundQuestions=[]; questionIndex=0; hearts=3; roundPoints=0; answered=false;
+  $('buildingEmoji').textContent = currentBuilding.icon;
+  $('buildingTitle').textContent = currentBuilding.title;
+  $('buildingSubtitle').textContent = currentBuilding.short;
+  $('summaryContent').textContent = currentBuilding.summary;
+  $('buildingGuide').textContent = completed.has(currentBuilding.id) ? 'هذه المنطقة أضاءت بالفعل! يمكنك مراجعة الملخص وإعادة حل الأسئلة للتدريب.' : 'اقرأ الملخص بهدوء، وبعدها ادخل غرفة التحدي. كل سؤال تحله صح يقرّبك من مفتاح المنطقة.';
+  updateBuildingProgress();
+  $('summaryPanel').classList.remove('hidden'); $('challengePanel').classList.add('hidden');
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active',t.dataset.tab==='summary'));
+  showScreen('buildingScreen');
+}
+document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
+  const challenge = tab.dataset.tab === 'challenge';
+  $('summaryPanel').classList.toggle('hidden',challenge); $('challengePanel').classList.toggle('hidden',!challenge);
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active',t===tab));
+  if (challenge && !roundQuestions.length) startRound();
+}));
+$('goChallenge').addEventListener('click', () => document.querySelector('[data-tab="challenge"]').click());
+$('backToCity').addEventListener('click', renderCity);
+function shuffle(arr) { return [...arr].sort(() => Math.random()-.5); }
+function startRound() {
+  const bank = currentBuilding.questions || [];
+  if (!bank.length) {
+    $('questionArea').innerHTML = '<div class="question-text">لا توجد أسئلة مضافة لهذه المنطقة.</div>';
+    $('questionCounter').textContent = 'بانتظار الأسئلة'; return;
+  }
+  const used = readUsed(currentBuilding.id);
+  const available = bank.filter(q => !used.includes(q.id));
+  if (!available.length) { completeBuilding(); return; }
+  roundQuestions = shuffle(available).slice(0,5); questionIndex=0; hearts=3; roundPoints=0; answered=false;
+  $('roundScore').textContent = '0 نقطة'; renderQuestion();
+}
+function renderQuestion() {
+  const q = roundQuestions[questionIndex]; if (!q) return;
+  answered=false; $('feedback').classList.add('hidden'); $('nextQuestion').classList.add('hidden');
+  $('questionCounter').textContent = `السؤال ${questionIndex+1} من ${roundQuestions.length}`;
+  $('roundScore').textContent = `${roundPoints} نقطة`;
+  $('roundProgress').style.width = `${questionIndex/roundQuestions.length*100}%`;
+  $('hearts').textContent = '❤️ '.repeat(hearts)+'🖤 '.repeat(3-hearts);
+  $('questionArea').innerHTML = `<div class="question-card-pop"><div class="question-number">التحدي ${questionIndex+1}</div><div class="question-text">${q.question}</div><div class="answers">${q.options.map((o,i)=>`<button class="answer-btn" data-answer="${i}">${o}</button>`).join('')}</div></div>`;
+  document.querySelectorAll('[data-answer]').forEach(btn => btn.addEventListener('click', () => answerQuestion(Number(btn.dataset.answer),q)));
+}
+function answerQuestion(index,q) {
+  if (answered) return; answered=true;
+  const chosen=q.options[index], correct=chosen===q.answer;
+  document.querySelectorAll('[data-answer]').forEach((btn,i) => {
+    btn.disabled=true; if (correct && i===index) btn.classList.add('correct');
+    if (i===index && !correct) btn.classList.add('wrong');
+  });
+  if (correct) {
+    const used=readUsed(currentBuilding.id);
+    if (!used.includes(q.id)) { used.push(q.id); localStorage.setItem(usedKey(currentBuilding.id),JSON.stringify(used)); }
+    roundPoints+=10; points+=10;
+    $('feedback').textContent='إجابة صحيحة! شعاع نور جديد وصل للمدينة ✨ '+(q.explanation||'');
+    $('feedback').className='feedback success';
+  } else {
+    hearts--;
+    $('feedback').textContent='مش مشكلة يا بطل! ممكن تحاول مرة تانية، وركز في المرة الجاية.';
+    $('feedback').className='feedback bad';
+  }
+  updateBuildingProgress(); $('feedback').classList.remove('hidden');
+  $('hearts').textContent='❤️ '.repeat(hearts)+'🖤 '.repeat(3-hearts);
+  $('roundScore').textContent=`${roundPoints} نقطة`;
+  if (hearts<=0) {
+    $('nextQuestion').textContent='استعد وحاول من جديد ↻';
+    $('nextQuestion').onclick=()=>{roundQuestions=[];startRound();};
+  } else {
+    $('nextQuestion').textContent=questionIndex===roundQuestions.length-1?'إنهاء الجولة':'السؤال التالي ←';
+    $('nextQuestion').onclick=advanceQuestion;
+  }
+  $('nextQuestion').classList.remove('hidden'); save();
+}
+function advanceQuestion() {
+  questionIndex++;
+  if (questionIndex<roundQuestions.length) { renderQuestion(); return; }
+  const bank=currentBuilding.questions||[], done=readUsed(currentBuilding.id).length;
+  updateBuildingProgress();
+  if (done>=bank.length) { completeBuilding(); return; }
+  $('questionArea').innerHTML=`<div class="round-complete"><div>🌟</div><h3>جولة رائعة!</h3><p>أنجزت <b>${done}</b> من <b>${bank.length}</b> سؤالًا في هذه المنطقة.</p><p>باقي الأسئلة مستنياك في الجولة التالية. مش لازم تحلهم كلهم صح من أول مرة!</p></div>`;
+  $('nextQuestion').textContent='ابدأ الجولة التالية ←'; $('nextQuestion').onclick=()=>{roundQuestions=[];startRound();};
+  $('nextQuestion').classList.remove('hidden'); $('roundProgress').style.width='100%';
+}
+function completeBuilding() {
+  if (!completed.has(currentBuilding.id)) { completed.add(currentBuilding.id); points+=20; }
+  save(); updateStats();
+  $('questionArea').innerHTML=`<div class="building-complete"><div class="unlock-burst">🔑</div><h3>المبنى أضاء من جديد!</h3><p>أحسنت! أكملت كل أسئلة «${currentBuilding.title}» وحصلت على مفتاح المعرفة.</p></div>`;
+  $('feedback').classList.add('hidden'); $('nextQuestion').textContent=completed.size===buildings.length?'افتح بوابة النور ✨':'العودة إلى المدينة';
+  $('nextQuestion').classList.remove('hidden'); $('nextQuestion').onclick=()=>{roundQuestions=[];if(completed.size===buildings.length)openFinal();else renderCity();};
+  $('hearts').textContent='🔑'; $('questionCounter').textContent='منطقة مكتملة'; $('roundProgress').style.width='100%';
+}
+function openFinal() {
+  const supplied=window.EDUCITY_FINAL_QUESTIONS||[];
+  if (supplied.length!==10) { alert('تعذر بدء الاختبار النهائي: بنك الأسئلة غير مكتمل.');renderCity();return; }
+  finalQuestions=shuffle(supplied); finalIndex=0; finalCorrect=0; finalHearts=3;
+  renderFinalQuestion(); showScreen('finalScreen');
+}
+function renderFinalQuestion() {
+  const q=finalQuestions[finalIndex]; $('finalFeedback').classList.add('hidden'); $('nextFinal').classList.add('hidden');
+  $('finalQuestionArea').innerHTML=`<div class="question-progress"><span>السؤال ${finalIndex+1} من 10</span><span>❤️ ${finalHearts}</span></div><div class="progress-track"><i style="width:${finalIndex*10}%"></i></div><h3 class="question-text">${q.question}</h3><div class="answers">${q.options.map((o,i)=>`<button class="answer-btn" data-final="${i}">${o}</button>`).join('')}</div>`;
+  document.querySelectorAll('[data-final]').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('[data-final]').forEach(b=>b.disabled=true);
+    const ok=q.options[Number(btn.dataset.final)]===q.answer;
+    if(ok){finalCorrect++;points+=10;btn.classList.add('correct');$('finalFeedback').textContent='إجابة صحيحة! البوابة تزداد نورًا ✨';}
+    else{finalHearts--;btn.classList.add('wrong');$('finalFeedback').textContent='الإجابة الصحيحة: '+q.answer;}
+    $('finalFeedback').className='feedback '+(ok?'success':'bad');$('finalFeedback').classList.remove('hidden');
+    $('nextFinal').classList.remove('hidden');$('nextFinal').textContent=finalIndex===9?'إظهار نتيجة المهمة':'السؤال التالي ←';save();
+  }));
+}
+$('nextFinal').addEventListener('click',()=>{
+  finalIndex++;
+  if(finalIndex<10) renderFinalQuestion();
+  else {
+    showScreen('victoryScreen');$('finalPoints').textContent=points;$('finalCorrectStat').textContent=`${finalCorrect}/10`;
+    $('victoryMessage').textContent=`أحسنت يا ${student}! أنهيت الرحلة وأجبت عن ${finalCorrect} من 10 أسئلة في الاختبار النهائي.`;
+  }
+});
+$('openGateBtn').addEventListener('click',openFinal);
+$('startBtn').addEventListener('click',()=>{
+  const name=$('studentName').value.trim();
+  if(!name){$('studentName').focus();$('studentName').classList.add('input-error');$('studentName').placeholder='اكتب اسمك عشان نبدأ المغامرة';return;}
+  $('studentName').classList.remove('input-error');
+  if(student && student!==name) { student=name; points=0; completed=new Set(); }
+  else student=name;
+  save();renderCity();
+});
+$('studentName').addEventListener('input',()=> $('studentName').classList.remove('input-error'));
+$('restartBtn').addEventListener('click',()=>{
+  const prefix=`educity-used-${student}-`;
+  Object.keys(localStorage).filter(k=>k.startsWith(prefix)).forEach(k=>localStorage.removeItem(k));
+  localStorage.removeItem('educity-progress');location.reload();
+});
+load();
+if(student) $('studentName').value=student;
+
+</script>
+<script>
+/* EduCity upgrade: يُحمَّل بعد app.js — لا يغيّر الأسئلة ولا الألوان */
+(function () {
+  const ROOFS = ['#d98265', '#d8b45e', '#82aeb1', '#9b9b76', '#d28e70', '#8ba879', '#8ba9c2', '#c5a36a'];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const W = (x, y, a = 10, b = 12) => `<rect class="win" x="${x}" y="${y}" width="${a}" height="${b}" rx="2"/>`;
+  const Ws = (xs, ys, a, b) => xs.flatMap(x => ys.map(y => W(x, y, a, b))).join('');
+  const T = (x, y, s, sz = 22) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz}">${s}</text>`;
+
+  /* 8 مباني: مدرسة / هرم خريطة مفاهيم / KWL / جسران تبادلي / مبنى مقلوب / حوض سمك / شاشة / ثلاث مراحل */
+  const BS = [
+    `<rect class="bb" x="12" y="74" width="136" height="72"/><rect class="br" x="10" y="68" width="140" height="9"/><rect class="bb" x="54" y="54" width="52" height="92"/><polygon class="br" points="48,56 80,28 112,56"/><line class="ln" x1="80" y1="28" x2="80" y2="8"/><rect class="br" x="80" y="8" width="17" height="10"/><circle class="win" cx="80" cy="44" r="6"/>` +
+      Ws([22, 38, 112, 128], [86, 114]) + Ws([64, 86], [64, 92]) + `<rect class="dr" x="72" y="118" width="16" height="28" rx="3"/>`,
+    `<polygon class="bb" points="80,14 152,146 8,146"/><polygon class="br" points="80,14 90,34 70,34"/><path class="ln" d="M80 56L62 80M80 56L98 80M62 92L38 118M62 92L66 118M98 92L94 118M98 92L122 118"/>` +
+      Ws([72], [44], 16, 12) + Ws([54, 90], [80], 16, 12) + Ws([30, 58, 86, 114], [118], 16, 12),
+    `<rect class="bb" x="8" y="86" width="44" height="60"/><rect class="br" x="8" y="86" width="44" height="24"/>${T(30, 106, 'K')}<rect class="bb" x="58" y="62" width="44" height="84"/><rect class="br" x="58" y="62" width="44" height="24"/>${T(80, 82, 'W')}<rect class="bb" x="108" y="38" width="44" height="108"/><rect class="br" x="108" y="38" width="44" height="24"/>${T(130, 58, 'L')}` +
+      Ws([14, 32], [116, 130], 10, 10) + Ws([64, 82], [92, 108, 124], 10, 10) + Ws([114, 132], [68, 84, 100, 116, 132], 10, 10),
+    `<rect class="bb" x="12" y="50" width="42" height="96"/><rect class="bb" x="106" y="50" width="42" height="96"/><rect class="br" x="8" y="42" width="50" height="10" rx="2"/><rect class="br" x="102" y="42" width="50" height="10" rx="2"/><rect class="bb" x="54" y="82" width="52" height="64"/><rect class="br" x="54" y="76" width="52" height="8"/>${T(80, 68, '🔄')}<path class="dr" d="M62 146V122a18 18 0 0 1 36 0V146z"/>` +
+      Ws([19, 35], [60, 82, 104, 126]) + Ws([113, 129], [60, 82, 104, 126]) + W(60, 90, 8, 10) + W(92, 90, 8, 10),
+    `<polygon class="bb" points="8,42 152,42 122,146 38,146"/><rect class="br" x="4" y="32" width="152" height="12" rx="3"/><circle class="br" cx="80" cy="76" r="17"/><polygon points="74,66 74,86 91,76" fill="#fff"/>` +
+      Ws([44, 66, 88, 110], [102]) + W(44, 124) + W(106, 124) + `<rect class="dr" x="72" y="122" width="16" height="24" rx="3"/>`,
+    `<rect class="bb" x="14" y="48" width="132" height="98" rx="24"/><rect class="wt" x="22" y="68" width="116" height="70" rx="18"/><path class="br" d="M30 50a50 40 0 0 1 100 0z"/><circle class="win" cx="80" cy="34" r="7"/>` +
+      `<ellipse class="win" cx="62" cy="98" rx="15" ry="9"/><polygon class="win" points="75,98 90,88 90,108"/><ellipse class="win" cx="106" cy="120" rx="10" ry="6"/><polygon class="win" points="96,120 87,114 87,126"/><circle class="win" cx="112" cy="84" r="3.5"/><circle class="win" cx="120" cy="96" r="2.5"/><circle class="win" cx="40" cy="80" r="3"/><rect class="br" x="8" y="138" width="144" height="9" rx="3"/>`,
+    `<path class="ln" d="M60 16a28 28 0 0 1 40 0M68 22a16 16 0 0 1 24 0"/><circle class="win" cx="80" cy="28" r="3"/><rect class="bb" x="14" y="34" width="132" height="84" rx="8"/><rect class="br" x="14" y="34" width="132" height="9" rx="4"/>` +
+      Ws([24, 54, 84, 114], [50, 72, 94], 24, 16) + `<rect class="bb" x="68" y="118" width="24" height="16"/><rect class="br" x="40" y="134" width="80" height="12" rx="4"/>`,
+    `<rect class="bb" x="8" y="38" width="30" height="108"/><rect class="br" x="5" y="32" width="36" height="8" rx="2"/><rect class="bb" x="44" y="68" width="26" height="78"/><rect class="bb" x="74" y="68" width="26" height="78"/><rect class="br" x="41" y="62" width="32" height="8" rx="2"/><rect class="br" x="71" y="62" width="32" height="8" rx="2"/><rect class="bb" x="106" y="96" width="48" height="50"/><rect class="br" x="103" y="90" width="54" height="8" rx="2"/>` +
+      `${T(23, 27, '💡', 20)}${T(72, 57, '🤝', 18)}${T(130, 85, '📢', 18)}` +
+      Ws([14, 26], [50, 70, 90, 110, 128]) + Ws([52], [78, 98, 118]) + Ws([82], [78, 98, 118]) + Ws([112, 128, 142], [106, 124]),
+  ];
+  const bsvg = i => `<svg class="bsvg" viewBox="0 0 160 152" aria-hidden="true">${BS[i % 8]}<rect class="gr" x="2" y="146" width="156" height="5" rx="2"/></svg>`;
+
+  /* أسماء الطلاب لكل مبنى */
+  let teams = {};
+  try { teams = JSON.parse(localStorage.getItem('educity-teams') || '{}') || {}; } catch (_) {}
+  const saveTeams = () => { try { localStorage.setItem('educity-teams', JSON.stringify(teams)); } catch (_) {} };
+  const teamOf = id => (teams[id] && teams[id].length ? teams[id] : [student]);
+
+  /* شكل المدينة: استبدال المربعات بمباني */
+  function decorateCity() {
+    document.querySelectorAll('#buildingGrid .building-card').forEach((c, i) => {
+      const b = buildings[i]; if (!b) return;
+      const small = c.querySelector('small').outerHTML, mini = c.querySelector('.mini-progress').outerHTML, st = c.querySelector('.building-status').outerHTML;
+      c.style.setProperty('--roof', ROOFS[i % 8]);
+      c.classList.toggle('lit', c.classList.contains('completed'));
+      c.innerHTML = st + `<span class="bsign">${esc(b.title)}</span>` + bsvg(i) + small + mini;
+    });
+  }
+  const _renderCity = renderCity;
+  renderCity = function () { _renderCity(); decorateCity(); };
+  const back = $('backToCity'), back2 = back.cloneNode(true);
+  back.replaceWith(back2); back2.addEventListener('click', () => renderCity());
+
+  /* نافذة اسم الطالبين */
+  document.body.insertAdjacentHTML('beforeend', `<div id="teamModal" class="modal hidden"><div class="modal-box"><h3 id="tmTitle"></h3><p>اكتب اسم الطالب أو الطالبين اللي هيدخلوا المبنى ده</p><input id="tm1" maxlength="24" placeholder="اسم الطالب الأول" autocomplete="off"><input id="tm2" maxlength="24" placeholder="اسم الطالب الثاني (اختياري)" autocomplete="off"><div class="modal-actions"><button class="primary-btn" id="tmGo">ادخل المبنى ←</button><button class="back-btn" id="tmCancel">إلغاء</button></div></div></div>`);
+  let pendingId = null;
+  function askTeam(id) {
+    const b = buildings.find(x => Number(x.id) === Number(id)); if (!b) return;
+    pendingId = id; const t = teams[id] || [];
+    $('tmTitle').textContent = '🏢 ' + b.title; $('tm1').value = t[0] || ''; $('tm2').value = t[1] || '';
+    $('teamModal').classList.remove('hidden'); $('tm1').focus();
+  }
+  $('tmGo').addEventListener('click', () => {
+    const a = $('tm1').value.trim(), b = $('tm2').value.trim();
+    if (!a) { $('tm1').classList.add('input-error'); $('tm1').focus(); return; }
+    $('tm1').classList.remove('input-error');
+    teams[pendingId] = [a, b].filter(Boolean); saveTeams();
+    $('teamModal').classList.add('hidden'); openBuilding(pendingId);
+  });
+  $('tmCancel').addEventListener('click', () => $('teamModal').classList.add('hidden'));
+  $('teamModal').addEventListener('keydown', e => { if (e.key === 'Enter') $('tmGo').click(); });
+  $('buildingGrid').addEventListener('click', e => {
+    const btn = e.target.closest('[data-building]'); if (!btn) return;
+    e.stopPropagation(); askTeam(Number(btn.dataset.building));
+  }, true);
+
+  /* نهاية المبنى: تحية + شهادة لكل طالب + التالي */
+  const _completeBuilding = completeBuilding;
+  completeBuilding = function () {
+    _completeBuilding();
+    const b = currentBuilding, names = teamOf(b.id);
+    const hello = names.length > 1 ? `أحسنتما يا <b>${esc(names[0])}</b> و<b>${esc(names[1])}</b>، قد أنجزتما هذه المهمة 🎉` : `أحسنت يا <b>${esc(names[0])}</b>، قد أنجزت هذه المهمة 🎉`;
+    const certs = names.map(n => `<div class="cert"><div class="cert-seal">🏅</div><h4>شهادة تقدير</h4><p>تشهد مدينة التعليم بأن</p><div class="cert-name">${esc(n)}</div><p>قد أنجز مهمة مبنى «${esc(b.title)}» بنجاح</p><b>وهو بطل هذا المبنى 🌟</b><small>قائد المهمة: ${esc(student)}</small><button class="primary-btn cert-dl" data-n="${encodeURIComponent(n)}" data-t="${encodeURIComponent(b.title)}">⬇ حفظ الشهادة كصورة</button></div>`).join('');
+    $('questionArea').innerHTML = `<div class="building-complete"><div class="unlock-burst">🔑</div><h3>المبنى أضاء من جديد!</h3><p>${hello}</p><div class="certs">${certs}</div></div>`;
+    const all = completed.size === buildings.length;
+    $('nextQuestion').textContent = all ? 'افتح بوابة النور ✨' : 'التالي ←';
+    $('nextQuestion').onclick = () => {
+      roundQuestions = [];
+      if (all) { openFinal(); return; }
+      const nxt = buildings.find((x, i) => !completed.has(x.id) && (i === 0 || completed.has(buildings[i - 1].id)));
+      renderCity(); if (nxt) askTeam(nxt.id);
+    };
+  };
+  $('questionArea').addEventListener('click', e => {
+    const d = e.target.closest('.cert-dl'); if (d) downloadCert(decodeURIComponent(d.dataset.n), decodeURIComponent(d.dataset.t));
+  });
+  async function certCanvas(rows) {
+    try { await document.fonts.load('900 60px Cairo'); } catch (_) {}
+    const c = document.createElement('canvas'); c.width = 1200; c.height = 850;
+    const x = c.getContext('2d'); x.direction = 'rtl'; x.textAlign = 'center';
+    const g = x.createLinearGradient(0, 0, 1200, 850); g.addColorStop(0, '#fffdf2'); g.addColorStop(1, '#fbf0cf');
+    x.fillStyle = g; x.fillRect(0, 0, 1200, 850);
+    x.strokeStyle = '#c89b3c'; x.lineWidth = 14; x.strokeRect(30, 30, 1140, 790); x.lineWidth = 3; x.strokeRect(58, 58, 1084, 734);
+    x.fillStyle = '#e0c98a'; x.fillRect(300, 500, 600, 4);
+    rows.forEach(r => { x.font = `${r[2]} ${r[3]}px Cairo, 'Segoe UI', Tahoma, Arial, sans-serif`; x.fillStyle = r[4]; x.fillText(r[0], 600, r[1]); });
+    return c;
+  }
+  function showImage(c, fname) {
+    c.toBlob(blob => {
+      const url = URL.createObjectURL(blob);
+      let m = $('imgModal');
+      if (!m) {
+        document.body.insertAdjacentHTML('beforeend', '<div id="imgModal" class="modal hidden"><div class="modal-box" style="max-height:92vh;overflow:auto"><h3>🏅 الشهادة جاهزة</h3><p>اضغط «تنزيل» لحفظها على الجهاز، أو اضغط مطولًا على الصورة واختر «حفظ الصورة».</p><img id="imgPrev" alt="" style="width:100%;border-radius:12px;border:2px solid #edc46c"><div class="modal-actions"><a class="primary-btn" id="imgDl" style="text-decoration:none;display:inline-block">⬇ تنزيل</a><button class="primary-btn hidden" id="imgShare" style="margin-top:0">📤 حفظ / مشاركة</button><button class="back-btn" id="imgClose">إغلاق</button></div></div></div>');
+        m = $('imgModal'); $('imgClose').onclick = () => m.classList.add('hidden');
+      }
+      $('imgPrev').src = url; const a = $('imgDl'); a.href = url; a.download = fname;
+      const file = new File([blob], fname, { type: 'image/png' }), sb = $('imgShare');
+      const canShare = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+      sb.classList.toggle('hidden', !canShare);
+      sb.onclick = () => navigator.share({ files: [file], title: fname }).catch(() => {});
+      m.classList.remove('hidden');
+    }, 'image/png');
+  }
+  async function downloadCert(name, title) {
+    const c = await certCanvas([['🏅', 175, 400, 80, '#000'], ['شهادة تقدير', 275, 900, 74, '#183f32'], ['تشهد مدينة التعليم بأن', 355, 700, 36, '#71877a'], [name, 475, 900, 88, '#bc8247'], ['قد أنجز مهمة مبنى «' + title + '» بنجاح', 575, 700, 40, '#203b32'], ['وهو بطل هذا المبنى 🌟', 640, 900, 46, '#39734e'], ['قائد المهمة: ' + student, 730, 700, 32, '#183f32'], [new Date().toLocaleDateString('ar-EG'), 775, 400, 24, '#8a7a52']]);
+    showImage(c, 'شهادة-' + name + '.png');
+  }
+  async function downloadThanks() {
+    const c = await certCanvas([['🎖️', 175, 400, 80, '#000'], ['شهادة شكر وتقدير', 275, 900, 70, '#183f32'], ['تتقدم مدينة التعليم وجميع الطلاب المشاركين بخالص الشكر والتقدير إلى', 355, 700, 31, '#71877a'], [student, 475, 900, 88, '#bc8247'], ['لإتاحتها لنا فرصة خوض هذه التجربة وإتمام هذه المهمة', 575, 700, 38, '#203b32'], ['شكرًا لدعمك وتشجيعك 🌟', 640, 900, 46, '#39734e'], ['مدينة التعليم · EduCity', 730, 700, 32, '#183f32'], [new Date().toLocaleDateString('ar-EG'), 775, 400, 24, '#8a7a52']]);
+    showImage(c, 'شهادة-شكر-' + student + '.png');
+  }
+
+  /* النهاية: محاكاة المدينة وهي تنور واحد واحد وتلف */
+  const nf = $('nextFinal'), nf2 = nf.cloneNode(true);
+  nf.replaceWith(nf2);
+  nf2.addEventListener('click', () => { finalIndex++; if (finalIndex < 10) renderFinalQuestion(); else startSimulation(); });
+  function startSimulation() {
+    const v = $('victoryScreen'); v.classList.add('sim');
+    v.innerHTML = `<div class="sim-stage" id="simStage"></div>
+      <div class="hero-box" id="heroBox"><div class="victory-icon">🏆</div><span class="eyebrow">CITY RESTORED</span><h2>أنت بطل هذه المدينة!</h2><div class="hero-name">${esc(student)}</div><p>عادت الأنوار إلى مدينة التعليم بفضلكم 🌟</p>
+      <div class="victory-stats"><div><strong>${points}</strong><span>النقاط</span></div><div><strong>8/8</strong><span>المفاتيح</span></div><div><strong>${finalCorrect}/10</strong><span>الاختبار النهائي</span></div></div>
+      <div class="certs"><div class="cert"><div class="cert-seal">🎖️</div><h4>شهادة شكر وتقدير</h4><p>تتقدم مدينة التعليم وجميع الطلاب المشاركين بخالص الشكر والتقدير إلى</p><div class="cert-name">${esc(student)}</div><p>لإتاحتها لنا فرصة خوض هذه التجربة وإتمام هذه المهمة</p><b>شكرًا لدعمك وتشجيعك 🌟</b><button class="primary-btn" id="thanksBtn">⬇ حفظ شهادة الشكر</button></div></div>
+      <button class="primary-btn" id="restartBtn2">العودة للبداية ↻</button></div>`;
+    const mob = matchMedia('(max-width:760px)').matches, rx = mob ? 32 : 36, ry = mob ? 34 : 33;
+    $('simStage').innerHTML = '<div class="sim-ground"></div><div class="sim-road"></div><div class="sim-center">⛲</div>' + buildings.map((b, i) => {
+      const a = (-90 + i * 45) * Math.PI / 180, x = 50 + rx * Math.cos(a), y = 50 + ry * Math.sin(a);
+      return `<div class="sim-b" style="--roof:${ROOFS[i % 8]};left:${x}%;top:${y}%;z-index:${Math.round(y)}"><span class="bsign">${esc(b.title)}</span>${bsvg(i)}</div>`;
+    }).join('');
+    $('thanksBtn').addEventListener('click', downloadThanks);
+    $('restartBtn2').addEventListener('click', () => {
+      const p = `educity-used-${student}-`;
+      Object.keys(localStorage).filter(k => k.startsWith(p)).forEach(k => localStorage.removeItem(k));
+      localStorage.removeItem('educity-progress'); localStorage.removeItem('educity-teams'); location.reload();
+    });
+    showScreen('victoryScreen');
+    const els = [...document.querySelectorAll('#simStage .sim-b')];
+    els.forEach((el, i) => setTimeout(() => el.classList.add('lit'), 1000 + i * 1000));
+    setTimeout(() => { $('simStage').classList.add('all'); $('heroBox').classList.add('show'); }, 1000 + els.length * 1000 + 500);
+  }
+  $('restartBtn').addEventListener('click', () => localStorage.removeItem('educity-teams'));
+})();
+
+</script>
+</body></html>
